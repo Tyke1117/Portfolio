@@ -228,26 +228,18 @@
   margin-bottom: 1.25rem;
 }
 
-.contact-ai-action-btn {
+.contact-avail-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.55rem 1.15rem;
   border-radius: 9999px;
-  background-color: rgba(199, 243, 107, 0.12);
-  border: 1px solid rgba(199, 243, 107, 0.35);
-  color: var(--accent-chartreuse);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--dark-border);
+  color: var(--dark-text);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
-  cursor: pointer;
-  transition: all 0.25s;
-}
-
-.contact-ai-action-btn:hover {
-  background-color: var(--accent-chartreuse);
-  color: #171717;
-  border-color: var(--accent-chartreuse);
 }
 
 /* Footer Sub-Bar */

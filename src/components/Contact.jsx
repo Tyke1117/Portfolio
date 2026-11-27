@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowUp, Mail, Copy, Check, Github, Linkedin, Sparkles } 
 import { personalInfo } from '../data/portfolioData';
 import './Contact.css';
 
-const Contact = ({ onOpenAiContext }) => {
+const Contact = () => {
   const [copied, setCopied] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -118,18 +118,14 @@ const Contact = ({ onOpenAiContext }) => {
             </div>
 
             <div className="contact-links-col">
-              <span className="links-col-kicker">AI PORTFOLIO DOSSIER</span>
+              <span className="links-col-kicker">LOCATION & STATUS</span>
               <p className="ai-col-desc">
-                Need a quick architectural summary of my projects, research, or experience? Query ChatGPT or Claude directly with my verified portfolio dossier.
+                Based in Gujarat, India. Open for engineering roles, applied machine learning projects, and full-stack development opportunities.
               </p>
-              <button
-                type="button"
-                onClick={onOpenAiContext}
-                className="contact-ai-action-btn"
-              >
-                <Sparkles size={13} className="sparkle" />
-                <span>Open "Ask About Me"</span>
-              </button>
+              <div className="contact-avail-pill">
+                <span className="avail-pulse-dot" />
+                <span>Available for Opportunities · 2025</span>
+              </div>
             </div>
           </div>
 

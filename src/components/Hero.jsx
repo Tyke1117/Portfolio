@@ -38,7 +38,7 @@ const personalityTraits = [
   },
 ];
 
-const Hero = ({ onOpenAiContext }) => {
+const Hero = () => {
   const paintSvgRef = useRef(null);
   const [traitIndex, setTraitIndex] = useState(0);
 

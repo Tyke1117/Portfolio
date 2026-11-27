@@ -55,16 +55,37 @@
   line-height: 1.6;
 }
 
-/* 6-Card Matrix Grid */
-.exploring-matrix-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+/* 6-Card Layout: Horizontal swipe on mobile (< 640px), Grid on desktop */
+@media (max-width: 639px) {
+  .exploring-matrix-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1.15rem;
+    padding: 0.5rem 0 1.25rem;
+    margin: 0 calc(-1 * clamp(1.25rem, 4vw, 4rem));
+    padding-left: clamp(1.25rem, 4vw, 4rem);
+    padding-right: clamp(1.25rem, 4vw, 4rem);
+    scrollbar-width: none;
+  }
+  .exploring-matrix-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .exploring-item-card {
+    flex: 0 0 82%;
+    min-width: 270px;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
 }
 
 @media (min-width: 640px) {
   .exploring-matrix-grid {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
 }
 

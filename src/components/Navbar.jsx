@@ -17,7 +17,7 @@ const navItems = [
 
 const featuredProjects = projectsData;
 
-const Navbar = ({ onOpenAiContext, onOpenDiscovery }) => {
+const Navbar = ({ onOpenDiscovery }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -109,9 +109,9 @@ const Navbar = ({ onOpenAiContext, onOpenDiscovery }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="editorial-menu-container">
-              {/* Overlay Top Bar (Sticky so close button is always visible) */}
-              <div className="editorial-menu-header">
+            {/* Full-width Top Bar: Edge-to-edge, seamless, no isolated box partition */}
+            <header className="editorial-menu-top-bar">
+              <div className="editorial-menu-top-bar-inner">
                 <div className="editorial-menu-brand">
                   <span>{personalInfo.brandName}</span>
                   <span className="asterisk">✳</span>
@@ -127,7 +127,9 @@ const Navbar = ({ onOpenAiContext, onOpenDiscovery }) => {
                   <X size={16} />
                 </button>
               </div>
+            </header>
 
+            <div className="editorial-menu-container">
               {/* Main Menu Grid: Navigation Links on Left, Projects List on Right */}
               <div className="editorial-menu-body">
                 {/* Section Navigation */}
@@ -193,17 +195,6 @@ const Navbar = ({ onOpenAiContext, onOpenDiscovery }) => {
                   <div className="editorial-menu-extras">
                     <span className="editorial-menu-subhead">EXPERIENCE SHORTCUTS</span>
                     <div className="extras-button-row">
-                      <button
-                        type="button"
-                        className="extra-pill-btn"
-                        onClick={() => {
-                          setMenuOpen(false);
-                          onOpenAiContext();
-                        }}
-                      >
-                        <Sparkles size={13} />
-                        <span>Ask About Me (AI Dossier)</span>
-                      </button>
                       <button
                         type="button"
                         className="extra-pill-btn"

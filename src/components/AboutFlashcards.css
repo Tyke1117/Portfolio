@@ -69,16 +69,14 @@
   border: 1px solid var(--border-color);
   border-radius: 24px;
   padding: clamp(1.75rem, 3.5vw, 3rem) clamp(2rem, 4.5vw, 3.75rem);
-  height: 390px;
-  min-height: 390px;
-  max-height: 390px;
+  min-height: 410px;
+  height: auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 0 10px 32px rgba(23, 23, 23, 0.035);
   cursor: default;
   position: relative;
-  overflow: hidden;
   box-sizing: border-box;
   transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -195,13 +193,11 @@
 
 /* Card Body - Statement Stage */
 .discovery-card-body {
-  flex: 1 1 0%;
-  min-height: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  overflow: hidden;
-  padding: 0.5rem 0;
+  padding: 0.75rem 0 1.25rem;
 }
 
 .discovery-statement-stage {
@@ -215,16 +211,16 @@
 
 .discovery-main-quote {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.8vw, 3.2rem);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
   font-weight: 400;
-  line-height: 1.18;
+  line-height: 1.22;
   letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
 .discovery-main-subtitle {
   font-family: var(--font-sans);
-  font-size: clamp(13.5px, 1.3vw, 15.5px);
+  font-size: clamp(13px, 1.25vw, 15px);
   color: #575650;
   line-height: 1.55;
   max-width: 720px;
@@ -336,35 +332,42 @@
 /* Mobile Responsiveness */
 @media (max-width: 640px) {
   .single-discovery-card {
-    padding: 1.5rem 1.25rem 1.35rem;
-    height: 420px;
-    min-height: 420px;
-    max-height: 420px;
+    padding: 1.35rem 1.15rem 1.25rem;
+    min-height: 430px;
+    height: auto;
+    max-height: none;
     border-radius: 20px;
   }
 
   .discovery-card-top {
-    padding-bottom: 1.15rem;
-    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.65rem;
   }
 
   .discovery-card-body {
-    padding: 1rem 0;
+    padding: 0.5rem 0 1rem;
   }
 
   .discovery-main-quote {
-    font-size: 1.85rem;
-    line-height: 1.22;
+    font-size: clamp(1.45rem, 5.8vw, 1.8rem);
+    line-height: 1.24;
+  }
+
+  .discovery-main-subtitle {
+    font-size: 12.5px;
+    line-height: 1.5;
   }
 
   .discovery-card-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+    gap: 0.75rem;
   }
 
   .discovery-nav-controls {
-    align-self: flex-end;
+    align-self: center;
   }
 }
 

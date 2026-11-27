@@ -57,7 +57,7 @@ export const projectsData = [
     technologies: ['React Native', 'Expo', 'Firebase Cloud', 'QR Integration'],
     image: '/images/projects/encore_real.jpg',
     github: 'https://github.com/Tyke1117/Encore',
-    status: 'MISSION ACTIVE · 2025',
+    status: '2026',
     featured: true,
   },
   {
@@ -72,7 +72,7 @@ export const projectsData = [
     technologies: ['Machine Learning', 'OR-Tools', 'Google Gemini', 'Python'],
     image: '/images/projects/varuna_real.jpg',
     github: 'https://github.com/Tyke1117/varuna',
-    status: 'MISSION ACTIVE · 2025',
+    status: '2026',
     featured: true,
   },
   {
@@ -87,7 +87,7 @@ export const projectsData = [
     technologies: ['React Native', 'Firebase', 'Mobile Web'],
     image: '/images/projects/dazzle_real.jpg',
     github: 'https://github.com/Tyke1117/Dazzle-Aura',
-    status: 'MISSION ACTIVE · 2025',
+    status: '2026',
     featured: true,
   },
   {
@@ -98,11 +98,11 @@ export const projectsData = [
     title: 'GT-R R35 Experience',
     tagline: 'Cinematic GSAP Digital Storytelling',
     description:
-      'An interactive digital tribute to the Nissan GT-R R35. Focuses on cinematic visual storytelling, choreographed GSAP scroll sequences, smooth Lenis inertia, and physics-driven micro-interactions.',
+      'An interactive digital tribute to the Nissan GT-R R35. Focuses on cinematic visual storytelling, choreographed GSAP scroll sequences, smooth Lenis inertia.',
     technologies: ['Vite', 'JavaScript (ES6+)', 'GSAP', 'Lenis', 'HTML5/CSS3'],
     image: '/images/projects/gtr_real.jpg',
     github: 'https://github.com/Tyke1117',
-    status: 'MISSION ACTIVE · 2025',
+    status: '2026',
     featured: true,
   },
 ];
@@ -162,10 +162,10 @@ export const flashcardsData = [
     subtitle: 'Creative frontend development, animation, interactive interfaces, and visual storytelling.',
     detailHeading: 'Crafting digital spaces with rhythm, motion, and precision.',
     description:
-      'Software should feel responsive, deliberate, and alive. I spend time tuning micro-interactions, smooth scroll physics, typography hierarchy, and easing curves. Good engineering solves the problem; great creative development makes the solution memorable.',
+      'Software should feel responsive, deliberate, and alive. I spend time tuning micro-interactions, typography hierarchy, and easing curves. Good engineering solves the problem; great creative development makes the solution memorable.',
     personalContext:
       'Created the interactive GT-R R35 automotive digital tribute with choreographed GSAP scroll timelines, Lenis smooth inertia, and Swiss editorial styling.',
-    relatedAreas: ['GSAP Motion Physics', 'Lenis Smooth Scrolling', 'Swiss Editorial Typography', 'Interactive Canvas & Micro-Interactions'],
+    relatedAreas: ['GSAP Motion', 'Lenis Smooth Scrolling', 'Swiss Editorial Typography', 'Interactive Canvas & Micro-Interactions'],
     relatedProjects: ['GT-R R35 Experience', 'Interactive Portfolio System'],
     icon: 'Palette',
   },
@@ -246,7 +246,7 @@ export const currentlyExploringData = [
     num: '05',
     area: 'Creative Development',
     summary: 'GSAP, interactive interfaces, animation, and modern frontend experiences.',
-    focus: 'GSAP · Lenis · Micro-Interactions · Motion Physics',
+    focus: 'GSAP',
   },
   {
     num: '06',

@@ -10,11 +10,9 @@ import Research from './components/Research';
 import CurrentlyExploring from './components/CurrentlyExploring';
 import Contact from './components/Contact';
 import DiscoveryPopup from './components/DiscoveryPopup';
-import AiContextModal from './components/AiContextModal';
 import './index.css';
 
 function App() {
-  const [isAiContextOpen, setIsAiContextOpen] = useState(false);
   const [isDiscoveryOpen, setIsDiscoveryOpen] = useState(false);
 
   // Initialize Lenis smooth scroll
@@ -56,14 +54,13 @@ function App() {
 
       {/* Minimal Header & Navigation */}
       <Navbar
-        onOpenAiContext={() => setIsAiContextOpen(true)}
         onOpenDiscovery={() => setIsDiscoveryOpen(true)}
       />
 
       {/* Main Editorial Flow */}
       <main>
         {/* 01. Home / Hero */}
-        <Hero onOpenAiContext={() => setIsAiContextOpen(true)} />
+        <Hero />
 
         {/* 02. About Me (Personal Narrative & Specifications) */}
         <About />
@@ -85,19 +82,13 @@ function App() {
       </main>
 
       {/* 08. Closing Contact & Footer */}
-      <Contact onOpenAiContext={() => setIsAiContextOpen(true)} />
+      <Contact />
 
       {/* Interactive Discovery Popup (Floating pill & Modal) */}
       <DiscoveryPopup
         isOpen={isDiscoveryOpen}
         onClose={() => setIsDiscoveryOpen(false)}
         onManualTrigger={() => setIsDiscoveryOpen(true)}
-      />
-
-      {/* AI Portfolio Assistant Dossier Modal */}
-      <AiContextModal
-        isOpen={isAiContextOpen}
-        onClose={() => setIsAiContextOpen(false)}
       />
     </div>
   );
