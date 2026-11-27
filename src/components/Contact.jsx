@@ -124,7 +124,7 @@ const Contact = () => {
               </p>
               <div className="contact-avail-pill">
                 <span className="avail-pulse-dot" />
-                <span>Available for Opportunities · 2025</span>
+                <span>Available for Opportunities</span>
               </div>
             </div>
           </div>
