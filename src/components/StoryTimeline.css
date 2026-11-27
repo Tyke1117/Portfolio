@@ -1,0 +1,281 @@
+/* ========================================================
+   EDITORIAL STORY TIMELINE STYLES
+   Vertical flowing timeline · Numbered nodes 01-08 · Editorial cards
+   ======================================================== */
+
+.editorial-story {
+  padding: clamp(5rem, 10vh, 8.5rem) 0;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.story-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+}
+
+.story-header-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.story-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: clamp(4rem, 8vh, 6.5rem);
+}
+
+@media (min-width: 900px) {
+  .story-title-wrap {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.story-title-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.story-lead-p {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 440px;
+  line-height: 1.6;
+}
+
+/* ========================================================
+   TIMELINE TRACK
+   ======================================================== */
+.story-timeline-track {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* Central vertical divider line */
+.story-central-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--border-color) 0%,
+    var(--text-secondary) 50%,
+    var(--border-color) 100%
+  );
+  z-index: 1;
+}
+
+@media (min-width: 860px) {
+  .story-central-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Nodes List */
+.story-nodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vh, 4rem);
+  position: relative;
+  z-index: 2;
+}
+
+.story-node-item {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Center Pin */
+.node-center-pin {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(23, 23, 23, 0.08);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+}
+
+.pin-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.story-node-item:hover .node-center-pin {
+  background-color: var(--accent-chartreuse);
+  transform: scale(1.1);
+}
+
+/* Desktop Alternating layout */
+@media (min-width: 860px) {
+  .node-center-pin {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .story-node-item:hover .node-center-pin {
+    transform: translateX(-50%) scale(1.1);
+  }
+
+  .node--left {
+    justify-content: flex-start;
+  }
+
+  .node--left .story-milestone-card {
+    width: calc(50% - 44px);
+    margin-right: auto;
+  }
+
+  .node--right {
+    justify-content: flex-end;
+  }
+
+  .node--right .story-milestone-card {
+    width: calc(50% - 44px);
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 859px) {
+  .story-milestone-card {
+    width: calc(100% - 68px);
+    margin-left: 68px;
+  }
+}
+
+/* Milestone Card */
+.story-milestone-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  box-shadow: 0 8px 30px rgba(23, 23, 23, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+}
+
+.story-milestone-card:hover {
+  border-color: #b5b3aa;
+  box-shadow: 0 12px 35px rgba(23, 23, 23, 0.06);
+  transform: translateY(-2px);
+}
+
+.milestone-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.milestone-stage {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.milestone-tag-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  color: var(--text-primary);
+}
+
+.milestone-card-content {
+  display: flex;
+  gap: 1.15rem;
+  align-items: flex-start;
+}
+
+.milestone-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.milestone-text-block {
+  flex: 1;
+}
+
+.milestone-title {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.milestone-desc {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #44433e;
+}
+
+.milestone-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(215, 213, 206, 0.45);
+}
+
+.milestone-indicator-line {
+  height: 2px;
+  width: 28px;
+  background-color: var(--accent-chartreuse);
+}
+
+.milestone-kicker {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}

@@ -1,234 +1,163 @@
 import React, { useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Link } from 'react-scroll';
-import { Mail, ArrowRight, ArrowUpRight, ArrowUp } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, ArrowUp, Mail, Copy, Check, Github, Linkedin, Sparkles } from 'lucide-react';
+import { personalInfo } from '../data/portfolioData';
 import './Contact.css';
 
-const navLinks = [
-  { name: 'About', to: 'about' },
-  { name: 'Skills', to: 'skills' },
-  { name: 'Projects', to: 'projects' },
-  { name: 'Experience', to: 'experience' },
-  { name: 'Achievements', to: 'achievements' },
-  { name: 'Certifications', to: 'certificates' },
-  { name: 'Contact', to: 'contact' },
-];
-
-const Contact = () => {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
+const Contact = ({ onOpenAiContext }) => {
+  const [copied, setCopied] = useState(false);
   const currentYear = new Date().getFullYear();
 
-  // Camera pullback transition as visitor scrolls into footer
-  const { scrollYProgress } = useScroll();
-  const footerScale = useTransform(scrollYProgress, [0.85, 1], [0.96, 1]);
-  const footerY = useTransform(scrollYProgress, [0.85, 1], [40, 0]);
-
-  const handleNewsletterSubmit = (e) => {
+  const handleCopyEmail = (e) => {
     e.preventDefault();
-    const mailtoUrl = `mailto:chudasamapari1109@gmail.com?subject=Portfolio%20Connection&body=Hello%20Pari,%0D%0A%0D%0AMy%20email%20is:%20${encodeURIComponent(
-      newsletterEmail
-    )}%0D%0A%0D%0AI%20would%20like%20to%20connect%20with%20you.`;
-    window.location.href = mailtoUrl;
+    navigator.clipboard.writeText(personalInfo.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2400);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer id="contact" className="contact-footer-scene">
-      <div className="contact-footer-grain" />
-
-      <motion.div
-        className="contact-footer-inner"
-        style={{
-          scale: footerScale,
-          y: footerY,
-        }}
-      >
-        {/* OVERSIZED TOP HEADLINE WITH MASK REVEAL */}
-        <div className="contact-headline-wrap">
-          <motion.h2
-            className="contact-giant-headline"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-          >
-            LET'S BUILD
-            <br />
-            SOMETHING.
-          </motion.h2>
-        </div>
-
-        {/* CINEMATIC ANIME ARTWORK BANNER (IN PLACE OF CAR) */}
-        <motion.div
-          className="contact-visual-banner"
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <img
-            src="/images/anime-cyberpunk.jpg"
-            alt="Cinematic Anime Artwork"
-            className="contact-banner-img"
-            loading="lazy"
-          />
-          <div className="contact-banner-overlay" />
-          <span className="contact-banner-caption">
-            PARI CHUDASAMA // GUJARAT, INDIA · 2025
-          </span>
-        </motion.div>
-
-        {/* PROMINENT NEWSLETTER ACTION ROW */}
-        <motion.div
-          className="contact-newsletter-block"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.75 }}
-        >
-          <div className="contact-newsletter-row">
-            <motion.h3
-              className="contact-newsletter-title"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              NEWSLETTER
-            </motion.h3>
-
-            <form
-              className="contact-newsletter-form"
-              onSubmit={handleNewsletterSubmit}
-            >
-              <input
-                type="email"
-                placeholder="YOUR EMAIL ADDRESS"
-                required
-                className="contact-newsletter-input"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-              />
-              <button
-                type="submit"
-                className="contact-newsletter-submit"
-                aria-label="Send direct email"
-              >
-                <ArrowRight size={20} />
-              </button>
-            </form>
+    <footer id="contact" className="editorial-contact">
+      {/* Dark Forest Section Container */}
+      <div className="contact-dark-wrapper editorial-dark-grid-bg">
+        <div className="container contact-container">
+          
+          {/* Top Status & Meta Row */}
+          <div className="contact-top-row">
+            <span className="tag-label dark-tag">
+              <span className="asterisk">✳</span>
+              <span>08 / GET IN TOUCH</span>
+            </span>
+            <span className="contact-status-tag">OPEN FOR COLLABORATION & ROLES</span>
           </div>
-        </motion.div>
 
-        {/* EDITORIAL 3-COLUMN INFORMATION GRID */}
-        <div className="contact-columns-grid">
-          {/* COLUMN 1: REACH OUT */}
-          <motion.div
-            className="contact-col"
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.75, delay: 0.1 }}
-          >
-            <span className="contact-col-header">REACH OUT</span>
-            <div className="contact-reach-block">
-              <a
-                href="mailto:chudasamapari1109@gmail.com"
-                className="contact-email-link"
-                title="Send direct email"
+          {/* Main Huge Typography Headline */}
+          <div className="contact-headline-block">
+            <motion.h2 
+              className="contact-giant-title"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            >
+              Have something <br />
+              <span className="contact-title-accent">interesting in mind?</span>
+            </motion.h2>
+
+            <p className="contact-supporting-text">
+              I'm always interested in building meaningful products, exploring new architectural ideas, and collaborating on ambitious engineering projects.
+            </p>
+          </div>
+
+          {/* Primary Action Row: Let's talk CTA with Chartreuse Circular Arrow */}
+          <div className="contact-action-row">
+            <a
+              href={`mailto:${personalInfo.email}?subject=Collaboration%20Inquiry%20via%20Portfolio`}
+              className="lets-talk-trigger"
+            >
+              <span className="lets-talk-text">Let's talk</span>
+              <div className="circle-arrow-btn" aria-hidden="true">
+                <ArrowUpRight size={22} />
+              </div>
+            </a>
+
+            {/* Copy Email Button */}
+            <div className="contact-email-copy-wrap">
+              <span className="direct-email-address">{personalInfo.email}</span>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="copy-email-pill"
+                title="Copy email to clipboard"
               >
-                chudasamapari1109@gmail.com
-              </a>
-              <a
-                href="mailto:chudasamapari1109@gmail.com"
-                className="contact-action-btn"
-              >
-                <span>Start Conversation</span>
-                <Mail size={16} />
-              </a>
+                {copied ? <Check size={13} className="check-icon" /> : <Copy size={13} />}
+                <span>{copied ? 'COPIED TO CLIPBOARD' : 'COPY EMAIL'}</span>
+              </button>
             </div>
-          </motion.div>
+          </div>
 
-          {/* COLUMN 2: FIND ME */}
-          <motion.div
-            className="contact-col"
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.75, delay: 0.2 }}
-          >
-            <span className="contact-col-header">FIND ME</span>
-            <div className="contact-social-list">
-              <a
-                href="https://www.linkedin.com/in/pari-chudasama-6622b2342"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-social-link"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight size={16} />
-              </a>
-              <a
-                href="https://github.com/Tyke1117"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-social-link"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight size={16} />
-              </a>
-              <a
-                href="mailto:chudasamapari05@gmail.com"
-                className="contact-social-link"
-              >
-                <span>Secondary Mail</span>
-                <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </motion.div>
-
-          {/* COLUMN 3: NAVIGATION */}
-          <motion.div
-            className="contact-col"
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.75, delay: 0.3 }}
-          >
-            <span className="contact-col-header">NAVIGATION</span>
-            <div className="contact-nav-list">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.to}
-                  smooth={true}
-                  duration={750}
-                  offset={-70}
-                  className="contact-nav-item"
+          {/* Minimal Links & AI Assistant Shortcut */}
+          <div className="contact-links-grid">
+            <div className="contact-links-col">
+              <span className="links-col-kicker">PROFILES & REPOSITORIES</span>
+              <div className="col-links-list">
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-text-link"
                 >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+                  <Github size={15} />
+                  <span>GitHub</span>
+                  <ArrowUpRight size={12} className="link-arrow" />
+                </a>
 
-        {/* FOOTER BOTTOM BAR */}
-        <div className="contact-footer-bar">
-          <p className="contact-copyright-text">
-            © {currentYear} PARI CHUDASAMA. ALL RIGHTS RESERVED. // CINEMATIC GTA
-            EDITORIAL
-          </p>
-          <Link
-            to="hero"
-            smooth={true}
-            duration={850}
-            className="contact-back-top-btn"
-          >
-            <span>TOP</span>
-            <ArrowUp size={14} />
-          </Link>
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-text-link"
+                >
+                  <Linkedin size={15} />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight size={12} className="link-arrow" />
+                </a>
+
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  className="contact-text-link"
+                >
+                  <Mail size={15} />
+                  <span>Direct Mail</span>
+                  <ArrowUpRight size={12} className="link-arrow" />
+                </a>
+              </div>
+            </div>
+
+            <div className="contact-links-col">
+              <span className="links-col-kicker">AI PORTFOLIO DOSSIER</span>
+              <p className="ai-col-desc">
+                Need a quick architectural summary of my projects, research, or experience? Query ChatGPT or Claude directly with my verified portfolio dossier.
+              </p>
+              <button
+                type="button"
+                onClick={onOpenAiContext}
+                className="contact-ai-action-btn"
+              >
+                <Sparkles size={13} className="sparkle" />
+                <span>Open "Ask About Me"</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Footer Sub-Bar */}
+          <div className="contact-footer-subbar">
+            <div className="footer-left-stamp">
+              <span className="footer-brand">{personalInfo.name}</span>
+              <span className="footer-dot">·</span>
+              <span className="footer-loc">Gujarat, India</span>
+              <span className="footer-dot">·</span>
+              <span className="footer-year">© {currentYear}</span>
+            </div>
+
+            <div className="footer-right-actions">
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="back-to-top-btn"
+                aria-label="Back to top of page"
+              >
+                <span>BACK TO TOP</span>
+                <ArrowUp size={13} />
+              </button>
+            </div>
+          </div>
+
         </div>
-      </motion.div>
+      </div>
     </footer>
   );
 };

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad-cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141a15" />
+      <stop offset="100%" stop-color="#0a0f0b" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg-grad-cp)" />
+  
+  <!-- Subtle Grid -->
+  <path d="M0 50 H800 M0 100 H800 M0 150 H800 M0 200 H800 M0 250 H800 M0 300 H800 M0 350 H800 M0 400 H800 M0 450 H800" stroke="#1c281e" stroke-width="0.8" />
+  <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500" stroke="#1c281e" stroke-width="0.8" />
+
+  <!-- Window Frame -->
+  <rect x="50" y="40" width="700" height="420" rx="14" fill="#141c15" stroke="#2d3d2f" stroke-width="1.5" />
+  
+  <!-- Header Bar -->
+  <rect x="50" y="40" width="700" height="44" rx="14" fill="#18231a" />
+  <circle cx="75" cy="62" r="5" fill="#f87171" opacity="0.8" />
+  <circle cx="92" cy="62" r="5" fill="#fbbf24" opacity="0.8" />
+  <circle cx="109" cy="62" r="5" fill="#34d399" opacity="0.8" />
+  
+  <text x="400" y="66" fill="#889689" font-family="'IBM Plex Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="1">CAR PRICE PREDICTION // RANDOM FOREST VALUATION ENGINE</text>
+  <rect x="625" y="52" width="105" height="20" rx="4" fill="#c7f36b" fill-opacity="0.15" stroke="#c7f36b" stroke-width="1" />
+  <text x="677" y="66" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" text-anchor="middle">ESTIMATOR: RF</text>
+
+  <!-- Left: Vehicle Mileage Depreciation Decay Curve -->
+  <rect x="70" y="100" width="410" height="335" rx="8" fill="#0f1510" stroke="#233125" stroke-width="1" />
+  <text x="85" y="125" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="11">MILEAGE &amp; AGE DEPRECIATION LOSS PROFILE</text>
+  
+  <!-- Depreciation Curves -->
+  <line x1="100" y1="380" x2="450" y2="380" stroke="#2b3b2d" stroke-width="1.5" />
+  <line x1="100" y1="150" x2="100" y2="380" stroke="#2b3b2d" stroke-width="1.5" />
+  
+  <text x="450" y="398" fill="#788879" font-family="'IBM Plex Mono', monospace" font-size="10" text-anchor="end">Odometer Mileage (k km)</text>
+  <text x="85" y="150" fill="#788879" font-family="'IBM Plex Mono', monospace" font-size="10" transform="rotate(-90 85 150)" text-anchor="end">Valuation Retention (%)</text>
+
+  <!-- Depreciation Curves (Luxury Tier vs Standard Tier) -->
+  <path d="M 110,180 Q 220,240 430,350" fill="none" stroke="#c7f36b" stroke-width="2.5" />
+  <text x="410" y="335" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="10">Premium Tier</text>
+
+  <path d="M 110,210 Q 200,280 430,370" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 2" />
+  <text x="390" y="385" fill="#34d399" font-family="'IBM Plex Mono', monospace" font-size="10">Economy Tier</text>
+
+  <!-- Inflection Point Markers -->
+  <circle cx="170" cy="215" r="4" fill="#c7f36b" />
+  <circle cx="280" cy="285" r="4" fill="#c7f36b" />
+  <circle cx="390" cy="335" r="4" fill="#c7f36b" />
+
+  <text x="120" y="170" fill="#f5f3ee" font-family="'IBM Plex Mono', monospace" font-size="11">Residual Depreciation Rate: -14.2% / 30k km</text>
+  <text x="120" y="300" fill="#8aa28c" font-family="'IBM Plex Mono', monospace" font-size="10">Non-linear exponential decay fitted by Random Forest ensemble</text>
+
+  <!-- Right: Decision Tree Forest Metrics -->
+  <rect x="495" y="100" width="235" height="335" rx="8" fill="#131b14" stroke="#233125" stroke-width="1" />
+  <text x="515" y="130" fill="#f5f3ee" font-family="'Instrument Serif', serif" font-size="20">Model Parameters</text>
+  
+  <text x="515" y="160" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="10">Odometer Reading (Km)</text>
+  <rect x="515" y="166" width="195" height="6" rx="3" fill="#233125" />
+  <rect x="515" y="166" width="175" height="6" rx="3" fill="#c7f36b" />
+
+  <text x="515" y="195" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="10">Manufacturing Year</text>
+  <rect x="515" y="201" width="195" height="6" rx="3" fill="#233125" />
+  <rect x="515" y="201" width="160" height="6" rx="3" fill="#c7f36b" />
+
+  <text x="515" y="230" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="10">Engine Displacement (cc)</text>
+  <rect x="515" y="236" width="195" height="6" rx="3" fill="#233125" />
+  <rect x="515" y="236" width="125" height="6" rx="3" fill="#c7f36b" />
+
+  <text x="515" y="265" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="10">Fuel Type &amp; Transmission</text>
+  <rect x="515" y="271" width="195" height="6" rx="3" fill="#233125" />
+  <rect x="515" y="271" width="95" height="6" rx="3" fill="#c7f36b" />
+
+  <!-- Flask Server Status Box -->
+  <rect x="515" y="300" width="195" height="120" rx="6" fill="#172218" stroke="#293b2b" stroke-width="1" />
+  <text x="525" y="322" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700">FLASK INFERENCE API</text>
+  <text x="525" y="342" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="10">• n_estimators: 250 trees</text>
+  <text x="525" y="360" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="10">• max_depth: 18 nodes</text>
+  <text x="525" y="378" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="10">• Latency: 12ms / inference</text>
+  <text x="525" y="400" fill="#34d399" font-family="'IBM Plex Mono', monospace" font-size="10">REST Endpoint Live</text>
+</svg>

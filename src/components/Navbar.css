@@ -1,449 +1,556 @@
 /* ========================================================
-   CINEMATIC GTA NAVBAR & FULL-SCREEN MOBILE OVERLAY
+   EDITORIAL NAVBAR & OVERLAY MENU STYLES
+   Robust stacking order · Full vertical scrollability · No clipping
    ======================================================== */
 
-.gta-nav {
+.editorial-nav {
   position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 1000;
-  padding: 1.25rem 2rem;
-  transition: background 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
-  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  padding: 1.15rem 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: transparent;
 }
 
-.gta-nav--scrolled {
-  background: rgba(8, 8, 8, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  padding: 0.85rem 2rem;
-  border-bottom: 1px solid rgba(242, 56, 56, 0.18);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+.editorial-nav--scrolled {
+  padding: 0.75rem 0;
+  background-color: rgba(245, 243, 238, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(23, 23, 23, 0.04);
 }
 
-.gta-nav__inner {
+.editorial-nav__inner {
   max-width: 1400px;
   margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
 }
 
-.gta-nav__logo {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 900;
-  font-size: clamp(1.5rem, 4vw, 1.85rem);
-  letter-spacing: 0.05em;
-  color: var(--off-white);
-  text-decoration: none;
-  cursor: pointer;
-  text-transform: uppercase;
+/* Brand Logo */
+.editorial-nav__brand {
   display: inline-flex;
-  align-items: baseline;
-  user-select: none;
-}
-
-.gta-nav__logo-dot {
-  color: var(--red);
-  margin-left: 1px;
-}
-
-.gta-nav__links {
-  display: flex;
   align-items: center;
-  gap: 1.85rem;
-}
-
-.gta-nav__link {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 700;
-  font-size: 0.88rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: rgba(245, 240, 232, 0.7);
-  cursor: pointer;
+  gap: 0.45rem;
   text-decoration: none;
-  transition: color 0.2s ease;
-  position: relative;
-  padding-bottom: 3px;
-}
-
-.gta-nav__link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px; left: 0;
-  width: 0; height: 2px;
-  background: var(--red);
-  box-shadow: 0 0 8px var(--red);
-  transition: width 0.25s ease;
-}
-
-.gta-nav__link:hover, .gta-nav__link--active {
-  color: #ffffff;
-}
-
-.gta-nav__link:hover::after, .gta-nav__link--active::after {
-  width: 100%;
-}
-
-/* ACTIONS (AUDIO TOGGLE + BURGER) */
-.gta-nav__actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-/* CIRCULAR MUSIC TOGGLE BUTTON */
-.gta-nav__audio-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(245, 240, 232, 0.2);
-  background: rgba(18, 18, 18, 0.9);
-  color: rgba(245, 240, 232, 0.65);
-  cursor: pointer;
-  position: relative;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  padding: 0;
-  flex-shrink: 0;
-}
-
-.gta-nav__audio-btn:hover {
-  color: #fff;
-  border-color: var(--red);
-  background: rgba(242, 56, 56, 0.14);
-  box-shadow: 0 0 16px rgba(242, 56, 56, 0.4);
-}
-
-.gta-nav__audio-btn--active {
-  border-color: var(--red);
-  color: var(--red);
-  background: rgba(242, 56, 56, 0.18);
-  box-shadow: 0 0 18px rgba(242, 56, 56, 0.45);
-}
-
-.gta-nav__audio-tooltip {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  background: #0d0d0d;
-  color: #f5f0e8;
-  border: 1px solid rgba(242, 56, 56, 0.45);
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.3rem 0.65rem;
   white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 100;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
+  flex-shrink: 0;
+  transition: opacity 0.2s;
 }
 
-.gta-nav__audio-btn:hover .gta-nav__audio-tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+.editorial-nav__brand:hover {
+  opacity: 0.7;
 }
 
-/* 4-bar animated equalizer */
-.gta-nav__equalizer {
-  display: flex;
-  align-items: flex-end;
-  gap: 2.5px;
-  height: 14px;
+.editorial-nav__asterisk {
+  color: var(--accent-chartreuse);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-block;
+  transform: translateY(-1px);
+  text-shadow: 0 0 10px rgba(199, 243, 107, 0.6);
 }
 
-.gta-nav__eq-bar {
-  width: 2.5px;
-  background-color: var(--red);
-  border-radius: 1px;
-  animation: eqPulse 0.9s ease-in-out infinite alternate;
-}
-
-.gta-nav__eq-bar:nth-child(1) { height: 6px; animation-delay: 0.05s; }
-.gta-nav__eq-bar:nth-child(2) { height: 14px; animation-delay: 0.25s; }
-.gta-nav__eq-bar:nth-child(3) { height: 8px; animation-delay: 0.15s; }
-.gta-nav__eq-bar:nth-child(4) { height: 12px; animation-delay: 0.35s; }
-
-@keyframes eqPulse {
-  0% { transform: scaleY(0.25); opacity: 0.6; }
-  100% { transform: scaleY(1.15); opacity: 1; }
-}
-
-/* HAMBURGER BUTTON (MOBILE / TABLET) */
-.gta-nav__burger {
+/* Status Pill */
+.editorial-nav__status-pill {
   display: none;
-  background: none;
-  border: none;
-  color: var(--off-white);
-  cursor: pointer;
-  padding: 0.4rem;
   align-items: center;
-  justify-content: center;
-  transition: color 0.2s ease, transform 0.2s ease;
-  outline: none;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  background-color: rgba(23, 23, 23, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
 }
 
-.gta-nav__burger:hover {
-  color: var(--red);
-  transform: scale(1.05);
+@media (min-width: 768px) {
+  .editorial-nav__status-pill {
+    display: inline-flex;
+  }
 }
 
-/* ========================================================
-   FULL-SCREEN CINEMATIC NAVIGATION OVERLAY (MOBILE/TABLET)
-   ======================================================== */
-
-.gta-nav-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  background: #080808;
-  z-index: 99999;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.5rem 1.5rem 2rem;
-  overflow-y: auto;
-  overflow-x: hidden;
-  box-sizing: border-box;
-}
-
-.gta-nav-overlay__glow {
-  position: absolute;
-  top: -10%;
-  right: -10%;
-  width: 380px;
-  height: 380px;
+.status-indicator-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(242, 56, 56, 0.15) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 1;
+  background-color: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+  animation: pulse-dot 2.2s infinite ease-in-out;
 }
 
-.gta-nav-overlay__header {
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+/* Actions Group */
+.editorial-nav__actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(245, 240, 232, 0.08);
-  position: relative;
-  z-index: 2;
-}
-
-.gta-nav-overlay__brand {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 900;
-  font-size: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--off-white);
-}
-
-.gta-nav-overlay__edition {
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  color: var(--red);
-}
-
-.gta-nav-overlay__close-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(245, 240, 232, 0.15);
-  color: var(--off-white);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.gta-nav-overlay__close-btn:hover {
-  background: var(--red);
-  color: #fff;
-  border-color: var(--red);
-  transform: rotate(90deg);
-}
-
-.gta-nav-overlay__body {
-  position: relative;
-  z-index: 2;
-  margin: auto 0;
-  padding: 1.5rem 0;
-}
-
-.gta-nav-overlay__list {
-  display: flex;
-  flex-direction: column;
   gap: 0.75rem;
 }
 
-.gta-nav-overlay__link {
+/* AI Context Trigger Button */
+.editorial-nav__ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 480px) {
+  .editorial-nav__brand-text {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .editorial-nav__actions {
+    gap: 0.45rem;
+  }
+  .editorial-nav__ai-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 10px;
+  }
+  .editorial-nav__ai-btn span {
+    display: none;
+  }
+  .editorial-nav__menu-trigger {
+    padding: 0.4rem 0.85rem;
+    font-size: 11px;
+  }
+}
+
+.editorial-nav__ai-btn:hover {
+  background-color: var(--text-primary);
+  color: var(--accent-chartreuse);
+  border-color: var(--text-primary);
+}
+
+.editorial-nav__ai-btn .sparkle-icon {
+  color: var(--accent-chartreuse-dark);
+}
+
+.editorial-nav__ai-btn:hover .sparkle-icon {
+  color: var(--accent-chartreuse);
+}
+
+/* Menu Trigger Pill */
+.editorial-nav__menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-nav__menu-trigger:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+.menu-trigger-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 16px;
+}
+
+.menu-line {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background-color: currentColor;
+  transition: transform 0.25s;
+}
+
+/* ========================================================
+   FULLSCREEN EDITORIAL MENU OVERLAY - DEDICATED SCROLLER VIEW
+   ======================================================== */
+.editorial-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(18, 24, 19, 0.98);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  color: #F5F3EE;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-chartreuse) rgba(255, 255, 255, 0.08);
+  display: block;
+}
+
+/* Custom Editorial Scrollbar for Menu Overlay */
+.editorial-menu-overlay::-webkit-scrollbar {
+  width: 8px;
+  display: block;
+}
+.editorial-menu-overlay::-webkit-scrollbar-track {
+  background: rgba(18, 24, 19, 0.95);
+}
+.editorial-menu-overlay::-webkit-scrollbar-thumb {
+  background: var(--accent-chartreuse);
+  border-radius: 4px;
+  border: 1px solid rgba(23, 23, 23, 0.4);
+}
+.editorial-menu-overlay::-webkit-scrollbar-thumb:hover {
+  background: #d4f87a;
+}
+
+.editorial-menu-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem) 4.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: min-content;
+  box-sizing: border-box;
+}
+
+/* Sticky Header inside Overlay so Close Button is Always Reachable */
+.editorial-menu-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 0.5rem;
-  text-decoration: none;
-  cursor: pointer;
-  border-bottom: 1px solid rgba(245, 240, 232, 0.05);
-  transition: all 0.25s ease;
+  padding: 1.15rem 0;
+  background: rgba(18, 24, 19, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(215, 213, 206, 0.15);
 }
 
-.gta-nav-overlay__index {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.2em;
-  color: var(--red);
-  width: 40px;
-  flex-shrink: 0;
-}
-
-.gta-nav-overlay__text {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 900;
-  font-size: clamp(2rem, 7vw, 2.75rem);
-  line-height: 1;
-  letter-spacing: 0.02em;
+.editorial-menu-brand {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--off-white);
-  flex-grow: 1;
-  transition: transform 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.gta-nav-overlay__arrow {
-  color: rgba(245, 240, 232, 0.25);
-  transition: all 0.2s ease;
+.editorial-menu-brand .asterisk {
+  color: var(--accent-chartreuse);
+  font-size: 18px;
 }
 
-.gta-nav-overlay__link:hover .gta-nav-overlay__text,
-.gta-nav-overlay__link:active .gta-nav-overlay__text {
-  color: #ffffff;
-  transform: translateX(6px);
+.editorial-menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(215, 213, 206, 0.3);
+  border-radius: 9999px;
+  color: #F5F3EE;
+  padding: 0.45rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.25s;
 }
 
-.gta-nav-overlay__link:hover .gta-nav-overlay__arrow,
-.gta-nav-overlay__link:active .gta-nav-overlay__arrow {
-  color: var(--red);
+.editorial-menu-close:hover {
+  background-color: var(--accent-chartreuse);
+  color: #171717;
+  border-color: var(--accent-chartreuse);
+}
+
+/* Body */
+.editorial-menu-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding: 2rem 0 3rem;
+  flex: 1;
+}
+
+@media (min-width: 900px) {
+  .editorial-menu-body {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.editorial-menu-subhead {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dark-text-muted);
+  display: block;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(215, 213, 206, 0.12);
+  padding-bottom: 0.45rem;
+}
+
+/* Main Navigation Links - Proportional typography so all 8 items fit comfortably */
+.editorial-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.editorial-menu-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  text-decoration: none;
+  color: #F5F3EE;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.85vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  transition: all 0.25s;
+  padding: 0.22rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.editorial-menu-link .link-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.editorial-menu-link .link-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--dark-text-muted);
+  transition: color 0.25s, transform 0.25s;
+}
+
+.editorial-menu-link:hover {
+  color: var(--accent-chartreuse);
+  padding-left: 0.65rem;
+}
+
+.editorial-menu-link:hover .link-number {
+  color: var(--accent-chartreuse);
   transform: translateX(4px);
 }
 
-/* OVERLAY FOOTER */
-.gta-nav-overlay__footer {
-  position: relative;
-  z-index: 2;
+/* Project Links List */
+.editorial-project-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.project-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: #DDDBCF;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 0.38rem 0.75rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.25s;
+}
+
+.project-menu-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-chartreuse);
+  font-weight: 600;
+}
+
+.project-menu-title {
+  flex: 1;
+}
+
+.project-menu-arrow {
+  opacity: 0.4;
+  transition: all 0.25s;
+}
+
+.project-menu-link:hover {
+  background-color: rgba(199, 243, 107, 0.1);
+  color: var(--accent-chartreuse);
+  border-color: rgba(199, 243, 107, 0.3);
+  transform: translateX(5px);
+}
+
+.project-menu-link:hover .project-menu-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* Extras */
+.editorial-menu-extras {
+  margin-top: 2rem;
+}
+
+.extras-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.extra-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(215, 213, 206, 0.2);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #F5F3EE;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.extra-pill-btn:hover {
+  background-color: var(--accent-chartreuse);
+  color: #171717;
+  border-color: var(--accent-chartreuse);
+}
+
+.extra-pill-btn .asterisk {
+  color: var(--accent-chartreuse);
+}
+
+.extra-pill-btn:hover .asterisk {
+  color: #171717;
+}
+
+/* Footer */
+.editorial-menu-footer {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(245, 240, 232, 0.08);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(215, 213, 206, 0.15);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--dark-text-muted);
 }
 
-.gta-nav-overlay__audio-card {
+@media (min-width: 600px) {
+  .editorial-menu-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.menu-footer-meta {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 1.25rem;
-  background: rgba(18, 18, 18, 0.9);
-  border: 1px solid rgba(245, 240, 232, 0.15);
-  border-radius: 8px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.25s ease;
+  gap: 1.25rem;
+  flex-wrap: wrap;
 }
 
-.gta-nav-overlay__audio-card:hover,
-.gta-nav-overlay__audio-card--active {
-  border-color: var(--red);
-  background: rgba(242, 56, 56, 0.12);
-  box-shadow: 0 0 15px rgba(242, 56, 56, 0.25);
-}
-
-.gta-nav-overlay__audio-icon-wrap {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(8, 8, 8, 0.8);
+.menu-footer-links {
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: var(--red);
-  flex-shrink: 0;
+  gap: 1.5rem;
 }
 
-.gta-nav-overlay__audio-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+.menu-footer-links a {
+  color: #F5F3EE;
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
-.gta-nav-overlay__audio-label {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 700;
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.5);
+.menu-footer-links a:hover {
+  color: var(--accent-chartreuse);
 }
 
-.gta-nav-overlay__audio-state {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: 0.82rem;
+/* Subtle Floating Scroll Hint */
+.editorial-menu-scroll-hint {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  background-color: rgba(18, 24, 19, 0.88);
+  border: 1px solid rgba(199, 243, 107, 0.3);
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--off-white);
+  color: var(--accent-chartreuse);
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: float-hint 2.4s infinite ease-in-out;
+  z-index: 40;
 }
 
-.gta-nav-overlay__caption {
-  font-family: 'Barlow Condensed', sans-serif;
+.scroll-hint-arrow {
+  display: inline-block;
   font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.35);
-  text-align: center;
+  animation: bounce-down 1.2s infinite alternate ease-in-out;
 }
 
-/* RESPONSIVE BREAKPOINT SWITCH */
-@media (max-width: 900px) {
-  .gta-nav {
-    padding: 1rem 1.25rem;
-  }
-  .gta-nav--scrolled {
-    padding: 0.75rem 1.25rem;
-  }
-  .gta-nav__links {
-    display: none;
-  }
-  .gta-nav__burger {
-    display: flex;
-  }
+@keyframes float-hint {
+  0%, 100% { opacity: 0.85; transform: translate(-50%, 0); }
+  50% { opacity: 1; transform: translate(-50%, -3px); }
 }
 
-@media (max-width: 360px) {
-  .gta-nav__actions {
-    gap: 0.6rem;
-  }
-  .gta-nav__audio-btn {
-    width: 34px;
-    height: 34px;
-  }
-  .gta-nav-overlay {
-    padding: 1.25rem 1rem 1.5rem;
-  }
-  .gta-nav-overlay__text {
-    font-size: 1.85rem;
-  }
+@keyframes bounce-down {
+  0% { transform: translateY(-1px); }
+  100% { transform: translateY(2px); }
 }

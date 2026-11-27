@@ -1,0 +1,179 @@
+/* ========================================================
+   EDITORIAL CURRENTLY EXPLORING SECTION STYLES
+   Compact editorial matrix · 6 authentic learning areas · No fake metrics
+   ======================================================== */
+
+.editorial-exploring {
+  padding: clamp(4.5rem, 8vh, 6.5rem) 0;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.exploring-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: clamp(2rem, 4vh, 3.5rem);
+}
+
+.exploring-header-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.exploring-title-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+}
+
+@media (min-width: 900px) {
+  .exploring-title-banner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.exploring-title-italic {
+  font-family: 'Playfair Display', var(--font-display);
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.exploring-lead-p {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  color: var(--text-secondary);
+  max-width: 440px;
+  line-height: 1.6;
+}
+
+/* 6-Card Matrix Grid */
+.exploring-matrix-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .exploring-matrix-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .exploring-matrix-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.exploring-item-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 18px rgba(23, 23, 23, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exploring-item-card:hover {
+  border-color: #a8a69d;
+  box-shadow: 0 8px 24px rgba(23, 23, 23, 0.05);
+  transform: translateY(-2px);
+}
+
+.exploring-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.exploring-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-chartreuse-dark);
+}
+
+.exploring-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-chartreuse-dark);
+}
+
+.exploring-area-title {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.exploring-summary {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b4a45;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.exploring-item-footer {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(215, 213, 206, 0.5);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.exploring-focus-label {
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.exploring-focus-tags {
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+/* Footer microcopy */
+.exploring-callout-footer {
+  margin-top: 2.75rem;
+  padding: 1.15rem 1.4rem;
+  border-radius: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.exploring-quote-asterisk {
+  color: var(--accent-chartreuse);
+  font-size: 18px;
+}
+
+.exploring-quote-text {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  font-style: italic;
+}

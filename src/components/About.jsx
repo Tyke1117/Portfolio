@@ -1,145 +1,128 @@
-import React, { useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, GraduationCap, MapPin, Briefcase, Award } from 'lucide-react';
+import { personalInfo } from '../data/portfolioData';
 import './About.css';
 
 const About = () => {
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-
-  // Camera tracking on scroll
-  const { scrollYProgress } = useScroll();
-  const cameraTrackX = useTransform(scrollYProgress, [0.1, 0.4], [-30, 0]);
-  const cameraDepth = useTransform(scrollYProgress, [0.1, 0.35], [0.95, 1]);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    setTilt({
-      rotateX: -y * 0.04,
-      rotateY: x * 0.04,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
-  };
-
   return (
-    <section id="about" className="about-scene">
-      <div className="about-grid-bg" />
-      <div className="about-ambient-glow" />
-
-      <motion.div
-        className="about-inner"
-        style={{
-          x: cameraTrackX,
-          scale: cameraDepth,
-        }}
-      >
-        {/* LEFT COLUMN: EDITORIAL NARRATIVE */}
-        <div className="about-text-column">
-          <motion.span
-            className="gta-label"
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6 }}
-          >
-            ABOUT PARI
-          </motion.span>
-
-          <div className="about-heading-mask">
-            <motion.h2
-              className="about-title"
-              initial={{ y: '100%' }}
-              whileInView={{ y: '0%' }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            >
-              THE <span className="about-title-highlight">STORY</span>
-            </motion.h2>
-          </div>
-
-          <motion.div
-            className="about-separator-line"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            style={{ transformOrigin: 'left center' }}
-          />
-
-          <motion.div
-            className="about-paragraphs"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <p className="about-p">
-              I am a dedicated student developer with a strong focus on engineering high-performance mobile applications using <strong>React Native</strong>. Rather than just writing code, I thrive on building real-world solutions that prioritize intuitive user experiences and robust architecture.
-            </p>
-            <p className="about-p">
-              Beyond mobile development, I am actively exploring the intersection of software engineering and <strong>Applied Machine Learning</strong>. I leverage tools like Scikit-Learn to build predictive models, blending data-driven intelligence with modern application design to solve complex, practical problems.
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="about-stats-bar"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-          >
-            <div className="about-stat-item">
-              <span className="about-stat-number">2+</span>
-              <span className="about-stat-label">Years Building</span>
-            </div>
-            <div className="about-stat-item">
-              <span className="about-stat-number">6+</span>
-              <span className="about-stat-label">Projects Shipped</span>
-            </div>
-            <div className="about-stat-item">
-              <span className="about-stat-number">A</span>
-              <span className="about-stat-label">Final Grade (47/50)</span>
-            </div>
-          </motion.div>
+    <section id="about" className="editorial-about editorial-grid-bg">
+      <div className="container">
+        
+        {/* Section Header */}
+        <div className="about-header-row">
+          <span className="tag-label">
+            <span className="asterisk">✳</span>
+            <span>02 / ABOUT ME</span>
+          </span>
+          <span className="about-header-meta">B.TECH IT · CHARUSAT UNIVERSITY · GUJARAT, INDIA</span>
         </div>
 
-        {/* RIGHT COLUMN: REALISTIC CINEMATIC WORKSPACE WITH SCREEN ILLUMINATION & 3D TILT */}
-        <motion.div
-          className="about-visual-column"
-          initial={{ opacity: 0, scale: 0.94 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div
-            className="about-image-frame"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{
-              transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-            }}
+        {/* Top Banner Heading */}
+        <div className="about-title-banner">
+          <motion.h2 
+            className="section-title"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="about-hud-tag about-hud-tag--top">
-              [ REACT NATIVE · ARCHITECTURE ]
-            </span>
-            <img
-              src="/images/about-workspace.jpg"
-              alt="Cinematic Developer Workstation"
-              className="about-realistic-img"
-              loading="lazy"
-            />
-            {/* Dynamic Animated Screen Illumination */}
-            <div className="about-screen-glow" />
-            <div className="about-image-overlay" />
-            <span className="about-hud-tag about-hud-tag--bottom">
-              [ APPLIED MACHINE LEARNING ]
-            </span>
+            A little <br className="break-mobile" />
+            <span className="about-title-serif">about me.</span>
+          </motion.h2>
+
+          <p className="about-lead-quote">
+            "Somewhere between <span className="highlight-text">clean code</span> and creative chaos."
+          </p>
+        </div>
+
+        {/* Two-Column Swiss Editorial Layout */}
+        <div className="about-editorial-grid">
+          
+          {/* Left Column: Personal Narrative */}
+          <div className="about-narrative-col">
+            <div className="narrative-body">
+              <p className="narrative-p lead-p">
+                I'm Pari Chudasama, an Information Technology student who enjoys building software, exploring artificial intelligence, and experimenting with creative web experiences.
+              </p>
+              <p className="narrative-p">
+                My interests range from frontend engineering and backend systems to machine learning and automation. Over the past two years, I've spent substantial time building cross-platform mobile apps with React Native, developing full-stack web platforms, and investigating applied computer vision models.
+              </p>
+              <p className="narrative-p">
+                I learn best by building things, exploring unfamiliar technologies, and solving practical problems. Rather than merely memorizing theory, I like jumping into the deep end—prototyping an idea, breaking down architectural roadblocks, and refining it until the user experience feels seamless.
+              </p>
+            </div>
+
+            {/* Philosophy stamp card */}
+            <div className="about-stamp-card">
+              <div className="stamp-card-top">
+                <span className="stamp-city">CHARUSAT IT</span>
+                <span className="stamp-badge">PROVEN DEV</span>
+              </div>
+              <div className="stamp-visual-path">
+                <svg viewBox="0 0 300 50" className="path-svg">
+                  <path
+                    d="M 10,38 Q 80,8 150,38 T 290,16"
+                    fill="none"
+                    stroke="#171717"
+                    strokeWidth="2"
+                    strokeDasharray="4 4"
+                  />
+                  <circle cx="10" cy="38" r="3.5" fill="#C7F36B" stroke="#171717" strokeWidth="1.5" />
+                  <circle cx="150" cy="38" r="3.5" fill="#C7F36B" stroke="#171717" strokeWidth="1.5" />
+                  <circle cx="290" cy="16" r="3.5" fill="#C7F36B" stroke="#171717" strokeWidth="1.5" />
+                </svg>
+              </div>
+              <span className="stamp-caption">NOT EVERYTHING STARTS WITH A PLAN. SOME THINGS START WITH A "WHAT IF?"</span>
+            </div>
           </div>
-        </motion.div>
-      </motion.div>
+
+          {/* Right Column: Selected Facts & Specifications */}
+          <div className="about-facts-col">
+            <div className="about-metadata-panel">
+              <div className="metadata-panel-header">
+                <span className="panel-kicker">SELECTED FACTS // SPECIFICATIONS</span>
+                <span className="spec-tag">AUTHENTIC PROFILE</span>
+              </div>
+
+              <div className="metadata-rows">
+                <div className="meta-row-item">
+                  <span className="meta-key">EDUCATION</span>
+                  <span className="meta-value">B.Tech in Information Technology</span>
+                </div>
+
+                <div className="meta-row-item">
+                  <span className="meta-key">UNIVERSITY</span>
+                  <span className="meta-value">CHARUSAT (Charotar University of Science and Technology)</span>
+                </div>
+
+                <div className="meta-row-item">
+                  <span className="meta-key">PRACTICAL EXPERIENCE</span>
+                  <span className="meta-value">6 months production React Native development across internship roles</span>
+                </div>
+
+                <div className="meta-row-item">
+                  <span className="meta-key">CORE FOCUS AREAS</span>
+                  <span className="meta-value">Frontend Engineering, Backend Systems, AI / Machine Learning, Automation</span>
+                </div>
+
+                <div className="meta-row-item">
+                  <span className="meta-key">LOCATION & STATUS</span>
+                  <span className="meta-value">Gujarat, India · Open for internships & engineering roles</span>
+                </div>
+              </div>
+
+              <div className="metadata-panel-footer">
+                <span className="footer-microcopy">
+                  "Curiosity has a habit of becoming another project."
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
     </section>
   );
 };

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad-pf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111612" />
+      <stop offset="100%" stop-color="#0a0e0b" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="500" fill="url(#bg-grad-pf)" />
+  
+  <!-- Subtle matrix grid -->
+  <path d="M0 50 H800 M0 100 H800 M0 150 H800 M0 200 H800 M0 250 H800 M0 300 H800 M0 350 H800 M0 400 H800 M0 450 H800" stroke="#1c271e" stroke-width="0.8" />
+  <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500" stroke="#1c271e" stroke-width="0.8" />
+
+  <!-- Terminal Window -->
+  <rect x="50" y="40" width="700" height="420" rx="12" fill="#131914" stroke="#2a3c2c" stroke-width="1.5" />
+  
+  <!-- Titlebar -->
+  <rect x="50" y="40" width="700" height="40" rx="12" fill="#182219" />
+  <circle cx="75" cy="60" r="5" fill="#f87171" opacity="0.8" />
+  <circle cx="92" cy="60" r="5" fill="#fbbf24" opacity="0.8" />
+  <circle cx="109" cy="60" r="5" fill="#34d399" opacity="0.8" />
+  <text x="400" y="64" fill="#889689" font-family="'IBM Plex Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="1">PERSONAFORGE // LOCAL BEHAVIORAL TWIN [OLLAMA : LLAMA 3]</text>
+
+  <!-- Left Column: Terminal Prompt Stream -->
+  <rect x="70" y="95" width="410" height="345" rx="8" fill="#0d130e" stroke="#223224" stroke-width="1" />
+  <text x="85" y="125" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="12">$ ollama run llama3:8b --persona PariChudasama</text>
+  <text x="85" y="148" fill="#8aa28c" font-family="'IBM Plex Mono', monospace" font-size="11">[SYSTEM]: Initializing neural behavioral twin context...</text>
+  <text x="85" y="168" fill="#8aa28c" font-family="'IBM Plex Mono', monospace" font-size="11">[MEMORY]: 128 persona memory anchors loaded from local buffer.</text>
+  
+  <rect x="85" y="185" width="380" height="75" rx="6" fill="#151f16" stroke="#2d402f" stroke-width="1" />
+  <text x="98" y="205" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="11">PROMPT: "How do you approach a broken production build?"</text>
+  <text x="98" y="225" fill="#f5f3ee" font-family="sans-serif" font-size="12">"Isolate the failing commit, check the stack trace, and test the hypothesis</text>
+  <text x="98" y="243" fill="#f5f3ee" font-family="sans-serif" font-size="12">with the smallest reproducible unit. Fix root causes, not symptoms."</text>
+
+  <text x="85" y="285" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="11">&gt; INFERENCE STATS:</text>
+  <text x="85" y="308" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="11">• Tokens Generated: 48 tokens</text>
+  <text x="85" y="328" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="11">• Generation Speed: 38.4 tokens/sec</text>
+  <text x="85" y="348" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="11">• External Cloud Data Egress: 0 bytes (100% On-Device)</text>
+
+  <rect x="85" y="375" width="380" height="45" rx="6" fill="#18231a" />
+  <text x="100" y="402" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="12">STATUS: READY · LISTENING TO LOCAL SOCKET</text>
+  <circle cx="445" cy="397" r="4" fill="#c7f36b" />
+
+  <!-- Right Column: Neural Twin Architecture Telemetry -->
+  <rect x="495" y="95" width="235" height="345" rx="8" fill="#111812" stroke="#223224" stroke-width="1" />
+  <text x="515" y="125" fill="#f5f3ee" font-family="'Instrument Serif', serif" font-size="20">Twin Parameters</text>
+  
+  <rect x="515" y="145" width="195" height="42" rx="6" fill="#172218" stroke="#283a2a" stroke-width="1" />
+  <text x="525" y="162" fill="#788879" font-family="'IBM Plex Mono', monospace" font-size="10">TEMPERATURE</text>
+  <text x="525" y="177" fill="#c7f36b" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700">0.42 (REASONING BIAS)</text>
+
+  <rect x="515" y="195" width="195" height="42" rx="6" fill="#172218" stroke="#283a2a" stroke-width="1" />
+  <text x="525" y="212" fill="#788879" font-family="'IBM Plex Mono', monospace" font-size="10">BASE MODEL</text>
+  <text x="525" y="227" fill="#f5f3ee" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600">Llama 3 8B Instruct</text>
+
+  <rect x="515" y="245" width="195" height="42" rx="6" fill="#172218" stroke="#283a2a" stroke-width="1" />
+  <text x="525" y="262" fill="#788879" font-family="'IBM Plex Mono', monospace" font-size="10">MEMORY BUFFER</text>
+  <text x="525" y="277" fill="#f5f3ee" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600">Local Vector Embeddings</text>
+
+  <!-- Neural Vector Graph Visual -->
+  <rect x="515" y="300" width="195" height="120" rx="6" fill="#141d15" />
+  <text x="525" y="320" fill="#788879" font-family="'IBM Plex Mono', monospace" font-size="9">SYNAPTIC CONVERGENCE</text>
+  <polyline points="525,385 550,370 575,375 600,345 625,355 650,330 675,335 695,315" fill="none" stroke="#c7f36b" stroke-width="2" />
+  <circle cx="695" cy="315" r="3" fill="#c7f36b" />
+  <text x="525" y="405" fill="#a4b3a5" font-family="'IBM Plex Mono', monospace" font-size="10">Zero Data Egress · Private AI</text>
+</svg>

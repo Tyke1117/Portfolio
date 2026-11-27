@@ -1,241 +1,251 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-scroll';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Volume2, VolumeX, Music, ArrowRight } from 'lucide-react';
-import { audioManager } from '../utils/audioManager';
+import { ArrowUpRight, X, Sparkles } from 'lucide-react';
+import { personalInfo, projectsData } from '../data/portfolioData';
 import './Navbar.css';
 
-const navLinks = [
-  { name: 'About', to: 'about', index: '01' },
-  { name: 'Skills', to: 'skills', index: '02' },
-  { name: 'Projects', to: 'projects', index: '03' },
-  { name: 'Experience', to: 'experience', index: '04' },
-  { name: 'Achievements', to: 'achievements', index: '05' },
-  { name: 'Certifications', to: 'certificates', index: '06' },
-  { name: 'Contact', to: 'contact', index: '07' },
+const navItems = [
+  { label: 'HOME', num: '01', to: '#hero' },
+  { label: 'ABOUT ME', num: '02', to: '#about' },
+  { label: 'TECHNICAL ARSENAL', num: '03', to: '#arsenal' },
+  { label: 'SELECTED WORK', num: '04', to: '#projects' },
+  { label: 'A FEW THINGS ABOUT ME', num: '05', to: '#flashcards' },
+  { label: 'RESEARCH & PUBLICATIONS', num: '06', to: '#research' },
+  { label: 'CURRENTLY EXPLORING', num: '07', to: '#exploring' },
+  { label: "LET'S TALK", num: '08', to: '#contact' },
 ];
 
-const Navbar = () => {
+const featuredProjects = projectsData;
+
+const Navbar = ({ onOpenAiContext, onOpenDiscovery }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 25);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    // Subscribe to AudioManager playback state
-    const unsubscribe = audioManager.subscribe((state) => {
-      setIsPlaying(state.isPlaying);
-    });
-    return unsubscribe;
-  }, []);
-
-  // Lock background scrolling when mobile menu overlay is open
+  // Lock scroll when overlay is active
   useEffect(() => {
     if (menuOpen) {
       document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') setMenuOpen(false);
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = '';
+        window.removeEventListener('keydown', handleKeyDown);
+      };
     } else {
       document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
     }
-    return () => {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-    };
   }, [menuOpen]);
 
-  const handleToggleMusic = (e) => {
-    e.stopPropagation();
-    audioManager.toggle();
-  };
-
-  const handleCloseMenu = () => {
+  const handleNavClick = (selector) => {
     setMenuOpen(false);
+    // Allow React state to dismiss menu before calculating scroll position
+    setTimeout(() => {
+      const element = document.querySelector(selector);
+      if (element) {
+        const navHeight = 85;
+        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = elementPosition - navHeight;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        });
+      }
+    }, 100);
   };
 
   return (
     <>
-      <nav className={`gta-nav${scrolled ? ' gta-nav--scrolled' : ''}`}>
-        <div className="gta-nav__inner">
-          <Link
-            to="hero"
-            smooth
-            duration={600}
-            className="gta-nav__logo"
-            onClick={handleCloseMenu}
+      <header className={`editorial-nav ${scrolled ? 'editorial-nav--scrolled' : ''}`}>
+        <div className="editorial-nav__inner">
+          {/* Top-left: Personal brand */}
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('#hero');
+            }}
+            className="editorial-nav__brand"
           >
-            PARI<span className="gta-nav__logo-dot">.</span>
-          </Link>
+            <span className="editorial-nav__brand-text">{personalInfo.brandName}</span>
+          </a>
 
-          {/* DESKTOP NAV LINKS */}
-          <div className="gta-nav__links">
-            {navLinks.map((l) => (
-              <Link
-                key={l.name}
-                to={l.to}
-                smooth
-                duration={600}
-                offset={-70}
-                spy
-                activeClass="gta-nav__link--active"
-                className="gta-nav__link"
-              >
-                {l.name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="gta-nav__actions">
-            {/* CINEMATIC SOUNDTRACK TOGGLE BUTTON */}
+          {/* Top-right: Actions & Menu Trigger */}
+          <div className="editorial-nav__actions">
             <button
               type="button"
-              className={`gta-nav__audio-btn ${isPlaying ? 'gta-nav__audio-btn--active' : ''}`}
-              onClick={handleToggleMusic}
-              aria-label={isPlaying ? 'Mute soundtrack' : 'Play soundtrack'}
-              title={isPlaying ? 'MUSIC ON · CLICK TO MUTE' : 'MUSIC OFF · CLICK TO PLAY'}
-            >
-              {isPlaying ? (
-                <div className="gta-nav__equalizer" aria-hidden="true">
-                  <span className="gta-nav__eq-bar" />
-                  <span className="gta-nav__eq-bar" />
-                  <span className="gta-nav__eq-bar" />
-                  <span className="gta-nav__eq-bar" />
-                </div>
-              ) : (
-                <VolumeX size={17} />
-              )}
-              <span className="gta-nav__audio-tooltip">
-                {isPlaying ? 'MUSIC ON' : 'MUSIC OFF'}
-              </span>
-            </button>
-
-            {/* HAMBURGER TRIGGER BUTTON */}
-            <button
-              type="button"
-              className="gta-nav__burger"
-              onClick={() => setMenuOpen((o) => !o)}
+              className={`editorial-nav__menu-trigger ${menuOpen ? 'is-active' : ''}`}
+              onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={menuOpen}
             >
-              {menuOpen ? <X size={26} /> : <Menu size={26} />}
+              <span className="menu-trigger-label">Menu</span>
+              <div className="menu-trigger-icon" aria-hidden="true">
+                <span className="menu-line top-line" />
+                <span className="menu-line bottom-line" />
+              </div>
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* FULL-SCREEN CINEMATIC MOBILE NAVIGATION OVERLAY */}
+      {/* Fullscreen Editorial Menu Overlay */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="gta-nav-overlay"
+            className="editorial-menu-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
-            {/* AMBIENT BACKGROUND GLOW */}
-            <div className="gta-nav-overlay__glow" />
-
-            {/* TOP HEADER IN OVERLAY */}
-            <div className="gta-nav-overlay__header">
-              <span className="gta-nav-overlay__brand">
-                PARI<span className="gta-nav__logo-dot">.</span>
-                <span className="gta-nav-overlay__edition"> // MISSION SELECT</span>
-              </span>
-              <button
-                type="button"
-                className="gta-nav-overlay__close-btn"
-                onClick={handleCloseMenu}
-                aria-label="Close menu"
-              >
-                <X size={26} />
-              </button>
-            </div>
-
-            {/* STAGGERED MENU LINKS */}
-            <div className="gta-nav-overlay__body">
-              <motion.div
-                className="gta-nav-overlay__list"
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                variants={{
-                  visible: {
-                    transition: { staggerChildren: 0.06, delayChildren: 0.1 },
-                  },
-                  exit: {
-                    transition: { staggerChildren: 0.04, staggerDirection: -1 },
-                  },
-                }}
-              >
-                {navLinks.map((l) => (
-                  <motion.div
-                    key={l.name}
-                    variants={{
-                      hidden: { opacity: 0, x: -35 },
-                      visible: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } },
-                      exit: { opacity: 0, x: -20, transition: { duration: 0.25 } },
-                    }}
-                  >
-                    <Link
-                      to={l.to}
-                      smooth
-                      duration={650}
-                      offset={-70}
-                      className="gta-nav-overlay__link"
-                      onClick={handleCloseMenu}
-                    >
-                      <span className="gta-nav-overlay__index">{l.index}</span>
-                      <span className="gta-nav-overlay__text">{l.name}</span>
-                      <ArrowRight size={20} className="gta-nav-overlay__arrow" />
-                    </Link>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-
-            {/* BOTTOM HUD STATUS & AUDIO TOGGLE */}
-            <motion.div
-              className="gta-nav-overlay__footer"
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 15 }}
-              transition={{ delay: 0.35, duration: 0.4 }}
-            >
-              <button
-                type="button"
-                className={`gta-nav-overlay__audio-card ${isPlaying ? 'gta-nav-overlay__audio-card--active' : ''}`}
-                onClick={handleToggleMusic}
-              >
-                <div className="gta-nav-overlay__audio-icon-wrap">
-                  {isPlaying ? (
-                    <div className="gta-nav__equalizer" aria-hidden="true">
-                      <span className="gta-nav__eq-bar" />
-                      <span className="gta-nav__eq-bar" />
-                      <span className="gta-nav__eq-bar" />
-                      <span className="gta-nav__eq-bar" />
-                    </div>
-                  ) : (
-                    <VolumeX size={18} />
-                  )}
+            <div className="editorial-menu-container">
+              {/* Overlay Top Bar (Sticky so close button is always visible) */}
+              <div className="editorial-menu-header">
+                <div className="editorial-menu-brand">
+                  <span>{personalInfo.brandName}</span>
+                  <span className="asterisk">✳</span>
                 </div>
-                <div className="gta-nav-overlay__audio-meta">
-                  <span className="gta-nav-overlay__audio-label">CINEMATIC SOUNDTRACK</span>
-                  <span className="gta-nav-overlay__audio-state">
-                    {isPlaying ? 'ACTIVE · CLICK TO MUTE' : 'MUTED · CLICK TO PLAY'}
-                  </span>
-                </div>
-              </button>
 
-              <div className="gta-nav-overlay__caption">
-                PARI CHUDASAMA // GUJARAT, INDIA · 2025
+                <button
+                  type="button"
+                  className="editorial-menu-close"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close Menu"
+                >
+                  <span>CLOSE [ESC]</span>
+                  <X size={16} />
+                </button>
               </div>
-            </motion.div>
+
+              {/* Main Menu Grid: Navigation Links on Left, Projects List on Right */}
+              <div className="editorial-menu-body">
+                {/* Section Navigation */}
+                <div className="editorial-menu-column primary-column">
+                  <span className="editorial-menu-subhead">INDEX / NAVIGATION</span>
+                  <nav className="editorial-menu-links">
+                    {navItems.map((item, idx) => (
+                      <motion.a
+                        key={item.num}
+                        href={item.to}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavClick(item.to);
+                        }}
+                        className="editorial-menu-link"
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.35,
+                          delay: 0.05 + idx * 0.04,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                      >
+                        <span className="link-title">{item.label}</span>
+                        <span className="link-number">{item.num}</span>
+                      </motion.a>
+                    ))}
+                  </nav>
+                </div>
+
+                {/* Projects Column */}
+                <div className="editorial-menu-column projects-column">
+                  <span className="editorial-menu-subhead">PROJECTS DIRECT ACCESS</span>
+                  <ul className="editorial-project-links">
+                    {featuredProjects.map((p, pIdx) => (
+                      <motion.li
+                        key={p.id}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.35,
+                          delay: 0.15 + pIdx * 0.03,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                      >
+                        <a
+                          href={`#project-${p.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavClick(`#project-${p.id}`);
+                          }}
+                          className="project-menu-link"
+                        >
+                          <span className="project-menu-num">{p.num}</span>
+                          <span className="project-menu-title">{p.title}</span>
+                          <ArrowUpRight size={13} className="project-menu-arrow" />
+                        </a>
+                      </motion.li>
+                    ))}
+                  </ul>
+
+                  {/* Interactive Extras inside Menu */}
+                  <div className="editorial-menu-extras">
+                    <span className="editorial-menu-subhead">EXPERIENCE SHORTCUTS</span>
+                    <div className="extras-button-row">
+                      <button
+                        type="button"
+                        className="extra-pill-btn"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          onOpenAiContext();
+                        }}
+                      >
+                        <Sparkles size={13} />
+                        <span>Ask About Me (AI Dossier)</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="extra-pill-btn"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          onOpenDiscovery();
+                        }}
+                      >
+                        <span className="asterisk">✳</span>
+                        <span>A Small Discovery</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Overlay Footer: Metadata & Contacts */}
+              <div className="editorial-menu-footer">
+                <div className="menu-footer-meta">
+                  <span>PARI CHUDASAMA</span>
+                  <span>{personalInfo.location}</span>
+                  <span>{new Date().getFullYear()}</span>
+                </div>
+                <div className="menu-footer-links">
+                  <a href={personalInfo.github} target="_blank" rel="noreferrer">
+                    GitHub ↗
+                  </a>
+                  <a href={personalInfo.linkedin} target="_blank" rel="noreferrer">
+                    LinkedIn ↗
+                  </a>
+                  <a href={`mailto:${personalInfo.email}`}>
+                    Email ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Subtle Scroll Hint */}
+            <div className="editorial-menu-scroll-hint" aria-hidden="true">
+              <span>SCROLL INDEX</span>
+              <span className="scroll-hint-arrow">↓</span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
