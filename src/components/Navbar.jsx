@@ -240,12 +240,6 @@ const Navbar = ({ onOpenAiContext, onOpenDiscovery }) => {
                 </div>
               </div>
             </div>
-
-            {/* Subtle Scroll Hint */}
-            <div className="editorial-menu-scroll-hint" aria-hidden="true">
-              <span>SCROLL INDEX</span>
-              <span className="scroll-hint-arrow">↓</span>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
