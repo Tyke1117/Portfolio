@@ -32,7 +32,33 @@
   justify-content: space-between;
 }
 
-/* Brand Logo */
+/* Brand Logo & FlipaClip Style Minimalist = Trigger */
+.editorial-nav__brand-group {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.editorial-nav__hamburger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-nav__hamburger-btn:hover {
+  background-color: var(--text-primary);
+  color: var(--accent-chartreuse);
+  border-color: var(--text-primary);
+}
+
 .editorial-nav__brand {
   display: inline-flex;
   align-items: center;
@@ -60,6 +86,40 @@
   display: inline-block;
   transform: translateY(-1px);
   text-shadow: 0 0 10px rgba(199, 243, 107, 0.6);
+}
+
+/* FlipaClip Style Action Pill (Download / Let's Talk) */
+.editorial-nav__action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.35rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--text-primary);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-nav__action-pill:hover {
+  background-color: var(--text-primary);
+  color: var(--accent-chartreuse);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(23, 23, 23, 0.12);
+}
+
+.editorial-nav__action-pill .pill-arrow {
+  transition: transform 0.2s ease;
+}
+
+.editorial-nav__action-pill:hover .pill-arrow {
+  transform: translate(2px, -2px);
 }
 
 /* Status Pill */

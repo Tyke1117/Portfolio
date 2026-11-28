@@ -1,0 +1,100 @@
+/* ========================================================
+   BOUNCING PHYSICS ARC — FLIPACLIP ANIMATION STYLE
+   Onion skin trajectories · Squash & stretch · Creative micro-motion
+   ======================================================== */
+
+.bouncing-arc-container {
+  width: 100%;
+  max-width: 580px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.25rem 1.45rem;
+  margin-top: 1.75rem;
+  box-shadow: 0 8px 24px rgba(23, 23, 23, 0.03);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.bouncing-arc-container:hover {
+  border-color: #a8a69d;
+  box-shadow: 0 14px 34px rgba(23, 23, 23, 0.06);
+  transform: translateY(-2px);
+}
+
+.bouncing-arc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(215, 213, 206, 0.5);
+}
+
+.bouncing-arc-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.arc-asterisk {
+  color: var(--accent-chartreuse);
+  font-size: 13px;
+}
+
+.arc-loop-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(199, 243, 107, 0.2);
+  border: 1px solid rgba(199, 243, 107, 0.4);
+  color: #2b3b1e;
+}
+
+.bouncing-arc-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bouncing-arc-svg {
+  width: 100%;
+  height: auto;
+  max-height: 110px;
+  overflow: visible;
+}
+
+.bouncing-arc-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed rgba(215, 213, 206, 0.5);
+}
+
+.caption-bold {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.caption-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

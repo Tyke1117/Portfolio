@@ -1,197 +1,405 @@
 /* ========================================================
-   EDITORIAL TECHNICAL ARSENAL SECTION STYLES
-   Warm ivory · Elegant 4-group typography · Aligned margins
+   TECHNICAL ARSENAL — IMAGE 2 3D ARCHITECTURAL STACK
+   Left: Smartphone Mockup · Right: Active Layer & Verified Capabilities
    ======================================================== */
 
 .editorial-arsenal {
-  padding: clamp(4.5rem, 8vh, 6.5rem) 0;
   background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: clamp(4.5rem, 8vh, 6.5rem) 0;
   border-bottom: 1px solid var(--border-color);
   position: relative;
+  overflow: hidden;
 }
 
 .arsenal-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-color);
-  margin-bottom: clamp(2rem, 4vh, 3.5rem);
+  margin-bottom: 1.25rem;
 }
 
 .arsenal-header-meta {
-  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .arsenal-title-banner {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+  margin-bottom: clamp(2.5rem, 4.5vh, 3.5rem);
 }
 
-@media (min-width: 900px) {
-  .arsenal-title-banner {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
+.arsenal-title-banner .section-title {
+  margin-bottom: 0.5rem;
 }
 
-.arsenal-title-italic {
-  font-family: 'Playfair Display', var(--font-display);
+.title-serif-italic {
+  font-family: var(--font-serif);
   font-style: italic;
-  color: var(--text-primary);
+  font-weight: 400;
+  color: var(--forest-green);
 }
 
-.arsenal-lead-p {
-  font-family: var(--font-sans);
-  font-size: 15.5px;
-  color: var(--text-secondary);
-  max-width: 440px;
-  line-height: 1.6;
+/* 2-Column Showcase Grid */
+.arsenal-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
 }
 
-/* 4-Group Layout: Horizontal swipe on mobile (< 640px), Grid on desktop */
-@media (max-width: 639px) {
-  .arsenal-groups-grid {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 1.15rem;
-    padding: 0.5rem 0 1.25rem;
-    margin: 0 calc(-1 * clamp(1.25rem, 4vw, 4rem));
-    padding-left: clamp(1.25rem, 4vw, 4rem);
-    padding-right: clamp(1.25rem, 4vw, 4rem);
-    scrollbar-width: none;
-  }
-  .arsenal-groups-grid::-webkit-scrollbar {
-    display: none;
-  }
-  .arsenal-group-card {
-    flex: 0 0 82%;
-    min-width: 270px;
-    max-width: 320px;
-    scroll-snap-align: start;
+@media (min-width: 980px) {
+  .arsenal-showcase-grid {
+    grid-template-columns: 360px 1fr;
+    gap: 3.5rem;
   }
 }
 
-@media (min-width: 640px) {
-  .arsenal-groups-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+@media (min-width: 1200px) {
+  .arsenal-showcase-grid {
+    grid-template-columns: 380px 1fr;
+    gap: 4.5rem;
   }
 }
 
-@media (min-width: 1024px) {
-  .arsenal-groups-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-  }
+/* ========================================================
+   LEFT COLUMN: PHONE MOCKUP
+   ======================================================== */
+
+.arsenal-phone-col {
+  display: flex;
+  justify-content: center;
 }
 
-.arsenal-group-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 1.65rem 1.45rem;
+.phone-mockup-wrapper {
+  width: 100%;
+  max-width: 360px;
+}
+
+.phone-device-chassis {
+  background-color: #121a14;
+  border: 3px solid #233226;
+  border-radius: 42px;
+  padding: 1.15rem 1.15rem 1.5rem;
+  box-shadow: 
+    0 25px 60px -15px rgba(18, 30, 20, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Phone Top Notch / Dynamic Island */
+.phone-notch {
+  width: 96px;
+  height: 20px;
+  background-color: #0b110d;
+  border-radius: 9999px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.notch-speaker {
+  width: 34px;
+  height: 3px;
+  background-color: #1a261f;
+  border-radius: 2px;
+}
+
+.notch-lens {
+  width: 6px;
+  height: 6px;
+  background-color: #132219;
+  border-radius: 50%;
+  border: 1px solid #1e3325;
+}
+
+/* Inside Screen */
+.phone-screen-inner {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 4px 18px rgba(23, 23, 23, 0.02);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 1.15rem;
 }
 
-.arsenal-group-card:hover {
-  border-color: #a8a69d;
-  box-shadow: 0 10px 30px rgba(23, 23, 23, 0.05);
-  transform: translateY(-2px);
-}
-
-.group-card-header {
+.phone-screen-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border-color);
+  padding: 0 0.4rem 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.group-card-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.group-card-category {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
+.phone-brand-title {
+  font-size: 10.5px;
   letter-spacing: 0.12em;
-  color: var(--text-primary);
+  color: var(--accent-chartreuse);
+  font-weight: 600;
 }
 
-.group-card-desc {
+.phone-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-chartreuse);
+  box-shadow: 0 0 8px var(--accent-chartreuse);
+}
+
+/* 4 Layer Cards in Phone */
+.phone-layers-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.phone-layer-card {
+  width: 100%;
+  text-align: left;
+  background-color: #17241b;
+  border: 1px solid #27382c;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.phone-layer-card:hover {
+  background-color: #1c2c21;
+  border-color: #384f3f;
+  transform: translateY(-1px);
+}
+
+.phone-layer-card.active-layer {
+  background-color: #1a2a1f;
+  border: 1.5px solid var(--accent-chartreuse);
+  box-shadow: 0 0 16px rgba(212, 242, 77, 0.15);
+}
+
+.phone-layer-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.phone-layer-code {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-chartreuse);
+  background-color: rgba(212, 242, 77, 0.12);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+.phone-layer-title {
   font-family: var(--font-sans);
   font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.45;
-  margin-bottom: 1.35rem;
+  font-weight: 600;
+  color: #f0f4f0;
+  line-height: 1.25;
 }
 
-.group-pills-wrap {
+.phone-layer-summary {
+  font-size: 10.5px;
+  color: #8da493;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Phone Screen Footer */
+.phone-screen-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--accent-chartreuse);
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.status-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-chartreuse);
+  box-shadow: 0 0 6px var(--accent-chartreuse);
+}
+
+/* ========================================================
+   RIGHT COLUMN: ACTIVE LAYER & CAPABILITIES
+   ======================================================== */
+
+.arsenal-details-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Active Layer Hero Card */
+.active-layer-hero-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(26, 46, 30, 0.12);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.active-layer-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.active-layer-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--forest-green);
+}
+
+.active-layer-submeta {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.active-layer-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  color: var(--forest-green);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.active-layer-lead {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Verified Capabilities Section Label */
+.capabilities-section-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+/* Capability Cards Stack */
+.capabilities-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.capability-group-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(26, 46, 30, 0.1);
+  border-radius: 16px;
+  padding: 1.15rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.capability-group-card:hover {
+  border-color: rgba(26, 46, 30, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+}
+
+.capability-group-card.is-selected-group {
+  border-color: var(--forest-green);
+  background-color: #fafbf9;
+  box-shadow: 0 6px 20px rgba(26, 46, 30, 0.06);
+}
+
+.capability-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.capability-group-title {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.active-pill-dot {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(26, 46, 30, 0.08);
+  color: var(--forest-green);
+  font-weight: 600;
+}
+
+/* Capability Chips */
+.capability-chips-wrap {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  align-content: flex-start;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
-  flex: 1;
 }
 
-.arsenal-skill-pill {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  padding: 0.35rem 0.7rem;
-  border-radius: 6px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
+.capability-chip {
   display: inline-flex;
   align-items: center;
-  line-height: 1.4;
-  height: auto;
-  box-sizing: border-box;
-  box-shadow: 0 1px 3px rgba(23, 23, 23, 0.02);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #eceae4;
+  color: #27382c;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
 }
 
-.arsenal-skill-pill:hover,
-.arsenal-group-card:hover .arsenal-skill-pill:hover {
-  background-color: var(--accent-chartreuse);
-  border-color: var(--accent-chartreuse);
-  color: #171717;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(199, 243, 107, 0.3);
+.capability-chip:hover {
+  background-color: #e2dfd7;
+  color: #141f17;
 }
 
-.group-card-footer {
-  padding-top: 0.85rem;
-  border-top: 1px solid rgba(215, 213, 206, 0.5);
+.chip-plus {
+  color: var(--forest-green);
+  margin-right: 4px;
+  font-weight: 700;
 }
 
-.group-card-kicker {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .phone-mockup-wrapper {
+    max-width: 100%;
+  }
+
+  .active-layer-top-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .active-layer-submeta {
+    text-align: left;
+  }
 }

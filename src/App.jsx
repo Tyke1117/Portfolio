@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ImpactMetrics from './components/ImpactMetrics';
 import About from './components/About';
 import TechnicalArsenal from './components/TechnicalArsenal';
+import MorphingFluidWaves from './components/MorphingFluidWaves';
 import Projects from './components/Projects';
 import AboutFlashcards from './components/AboutFlashcards';
 import Research from './components/Research';
@@ -62,13 +64,19 @@ function App() {
         {/* 01. Home / Hero */}
         <Hero />
 
+        {/* FlipaClip-inspired Monumental Impact Metrics */}
+        <ImpactMetrics />
+
         {/* 02. About Me (Personal Narrative & Specifications) */}
         <About />
 
         {/* 03. Technical Arsenal (Dedicated verified stack, no progress bars) */}
         <TechnicalArsenal />
 
-        {/* 04. Selected Work (Compact, alternating editorial showcases) */}
+        {/* FlipaClip-inspired Morphing Fluid Waves Section Transition */}
+        <MorphingFluidWaves />
+
+        {/* 04. Selected Work (FlipaClip-inspired Rising Device Mockup Stage) */}
         <Projects />
 
         {/* 05. A Few Things About Me (6 Interactive Flashcards) */}

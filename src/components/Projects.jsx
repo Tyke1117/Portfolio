@@ -1,8 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, Plus, Minus } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, ChevronDown, GitBranch } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import './Projects.css';
+
+const domainMap = {
+  'encore': 'PROD://ENCORE-EVENTS.APP',
+  'varuna': 'PROD://VARUNA-MARITIME.INTEL',
+  'dazzle-aura': 'PROD://DAZZLE-AURA.APP',
+  'gtr-r35': 'PROD://GTR-R35.APP',
+};
 
 const filterCategories = [
   { key: 'all', label: 'All Projects' },
@@ -13,7 +20,7 @@ const filterCategories = [
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
-  const [expandedId, setExpandedId] = useState('encore');
+  const [selectedId, setSelectedId] = useState('gtr-r35');
 
   const filterProjects = (filterKey) => {
     if (filterKey === 'all') return projectsData;
@@ -33,18 +40,12 @@ const Projects = () => {
 
   const filtered = filterProjects(activeFilter);
 
-  const handleFilterChange = (filterKey) => {
-    setActiveFilter(filterKey);
-    const nextFiltered = filterProjects(filterKey);
-    if (nextFiltered.length > 0) {
-      const isCurrentVisible = nextFiltered.some((p) => p.id === expandedId);
-      if (!isCurrentVisible) {
-        setExpandedId(nextFiltered[0].id);
-      }
-    } else {
-      setExpandedId(null);
+  // If active selected project is filtered out, select the first visible one
+  useEffect(() => {
+    if (filtered.length > 0 && !filtered.some((p) => p.id === selectedId)) {
+      setSelectedId(filtered[0].id);
     }
-  };
+  }, [activeFilter]);
 
   // Support direct hash navigation (e.g. from Menu direct links)
   useEffect(() => {
@@ -55,7 +56,7 @@ const Projects = () => {
         const exists = projectsData.some((p) => p.id === targetId);
         if (exists) {
           setActiveFilter('all');
-          setExpandedId(targetId);
+          setSelectedId(targetId);
         }
       }
     };
@@ -64,9 +65,7 @@ const Projects = () => {
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
-  const toggleProject = (id) => {
-    setExpandedId((prev) => (prev === id ? null : id));
-  };
+  const activeProject = projectsData.find((p) => p.id === selectedId) || projectsData[0];
 
   return (
     <section id="projects" className="editorial-projects editorial-dark-grid-bg">
@@ -100,7 +99,7 @@ const Projects = () => {
                 <button
                   key={f.key}
                   type="button"
-                  onClick={() => handleFilterChange(f.key)}
+                  onClick={() => setActiveFilter(f.key)}
                   className={`project-filter-btn ${activeFilter === f.key ? 'is-active' : ''}`}
                 >
                   {f.label}
@@ -110,135 +109,121 @@ const Projects = () => {
           </div>
         </div>
 
-        {/* Editorial Accordion Projects List */}
-        <div className="projects-accordion-list">
-          {filtered.map((project, idx) => {
-            const isExpanded = expandedId === project.id;
-            const sequenceNum = String(idx + 1).padStart(2, '0');
-
-            return (
-              <div
-                id={`project-${project.id}`}
-                key={project.id}
-                className={`project-accordion-item ${isExpanded ? 'is-expanded' : ''}`}
-              >
-                {/* Accordion Trigger Header */}
-                <button
-                  type="button"
-                  className="project-accordion-trigger"
-                  onClick={() => toggleProject(project.id)}
-                  aria-expanded={isExpanded}
-                  aria-controls={`accordion-body-${project.id}`}
-                >
-                  <div className="accordion-trigger-left">
-                    <span className="accordion-num">{sequenceNum}</span>
-                    <h3 className="accordion-title">{project.title}</h3>
-                    <span className="accordion-category-badge">{project.category}</span>
-                  </div>
-
-                  <div className="accordion-trigger-right">
-                    <span className="accordion-status-tag">{project.status || 'MISSION ACTIVE · 2025'}</span>
-                    <span className="accordion-toggle-icon">
-                      {isExpanded ? <Minus size={15} /> : <Plus size={15} />}
-                    </span>
-                  </div>
-                </button>
-
-                {/* Animated Accordion Body */}
-                <AnimatePresence initial={false}>
-                  {isExpanded && (
-                    <motion.div
-                      id={`accordion-body-${project.id}`}
-                      className="project-accordion-body"
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <div className="project-accordion-content">
-                        {/* Media Container */}
-                        <div className="project-media-wrap">
-                          <div className="project-media-frame">
-                            <img
-                              src={project.image}
-                              alt={project.title}
-                              className="project-image"
-                              loading="lazy"
-                            />
-                            <div className="project-image-scrim" />
-                            <div className="project-floating-badge">
-                              <span className="badge-bullet">●</span>
-                              <span>{project.category}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Details Container */}
-                        <div className="project-details-wrap">
-                          <div className="project-meta-top">
-                            <span className="project-number">PROJECT <break></break>// {sequenceNum}</span>
-                            <span className="project-tagline">{project.tagline}</span>
-                          </div>
-
-                          <p className="project-description">{project.description}</p>
-
-                          {/* Technologies Tags */}
-                          <div className="project-tech-stack">
-                            {project.technologies.map((tech, tIdx) => (
-                              <span key={tIdx} className="tech-chip">
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-
-                          {/* Actions */}
-                          <div className="project-actions-row">
-                            {project.github && (
-                              <a
-                                href={project.github}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="btn-editorial dark-btn project-github-btn"
-                                aria-label={`GitHub Repository for ${project.title}`}
-                              >
-                                <Github size={14} className="github-icon" />
-                                <span>View on GitHub</span>
-                                <ArrowUpRight size={13} className="action-arrow" />
-                              </a>
-                            )}
-
-                            <div className="project-pill-label">
-                              <span>{project.status || 'MISSION ACTIVE · 2025'}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+        {/* Image 1 Design: Two-Column Cockpit Showcase & Selector List */}
+        <div className="projects-interactive-stage">
+          {/* Left Column: Interactive Cockpit Device Window */}
+          <div className="project-cockpit-col">
+            <div className="project-cockpit-window">
+              {/* Cockpit Window Titlebar */}
+              <div className="cockpit-titlebar">
+                <div className="cockpit-dots">
+                  <span className="window-dot dot-red" />
+                  <span className="window-dot dot-yellow" />
+                  <span className="window-dot dot-green" />
+                </div>
+                <div className="cockpit-domain">
+                  <span>{domainMap[activeProject.id] || `PROD://${activeProject.id.toUpperCase()}.APP`}</span>
+                </div>
+                <div className="cockpit-year">
+                  <span>{activeProject.status || '2026'}</span>
+                </div>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Small Bottom Archive Prompt */}
-        <div className="projects-archive-callout">
-          <div className="archive-callout-inner">
-            <div>
-              <span className="archive-kicker">GITHUB REPOSITORY ARCHIVE</span>
-              <p className="archive-text">
-                Explore source code, previous iterations, and experimental repositories on GitHub.
-              </p>
+              {/* Cockpit Main Body with Smooth Transition */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProject.id}
+                  className="cockpit-body"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -15 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {/* High-Res Preview Image */}
+                  <div className="cockpit-media-wrap">
+                    <img
+                      src={activeProject.image}
+                      alt={activeProject.title}
+                      className="cockpit-img"
+                    />
+                    <div className="cockpit-img-scrim" />
+                  </div>
+
+                  {/* Cockpit Content Info */}
+                  <div className="cockpit-info">
+                    {/* Category Pill Tag */}
+                    <div className="cockpit-cat-tag">
+                      <span>{activeProject.category.toLowerCase()}</span>
+                    </div>
+
+                    <h3 className="cockpit-title">{activeProject.title}</h3>
+                    <p className="cockpit-tagline">{activeProject.tagline}</p>
+                    <p className="cockpit-desc">{activeProject.description}</p>
+
+                    {/* Tech Chips */}
+                    <div className="cockpit-tech-row">
+                      {activeProject.technologies.map((t, idx) => (
+                        <span key={idx} className="cockpit-tech-pill">
+                          {t.toLowerCase()}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action Button: View Codebase */}
+                    <div className="cockpit-actions">
+                      <a
+                        href={activeProject.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="cockpit-action-btn"
+                      >
+                        <GitBranch size={15} />
+                        <span>View Codebase</span>
+                        <ArrowUpRight size={14} className="action-arrow" />
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
-            <a
-              href="https://github.com/Tyke1117"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-chartreuse"
-            >
-              <span>Explore GitHub Repositories</span>
-              <ArrowUpRight size={14} />
-            </a>
+          </div>
+
+          {/* Right Column: Project Selector Cards List (Image 1 Style) */}
+          <div className="project-selector-col">
+            <span className="selector-list-kicker">SELECT PROJECT TO PREVIEW</span>
+
+            <div className="selector-cards-stack">
+              {filtered.map((p, idx) => {
+                const isSelected = p.id === selectedId;
+                const projectNum = String(idx + 1).padStart(2, '0');
+
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setSelectedId(p.id)}
+                    className={`selector-item-card ${isSelected ? 'is-selected' : ''}`}
+                    aria-selected={isSelected}
+                  >
+                    <div className="selector-item-left">
+                      <span className="selector-num">{projectNum}</span>
+                      <div className="selector-text-group">
+                        <h4 className="selector-title">{p.title}</h4>
+                        <span className="selector-cat-label">{p.category}</span>
+                      </div>
+                    </div>
+
+                    <div className="selector-item-arrow">
+                      {isSelected ? (
+                        <ChevronDown size={18} className="arrow-icon active-arrow" />
+                      ) : (
+                        <ChevronRight size={18} className="arrow-icon" />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 

@@ -1,0 +1,174 @@
+/* ========================================================
+   CREATIVE CALLOUT BANNER — FLIPACLIP "READY?" STYLE
+   Massive watermark typography · Pulsing animated rings · High-impact CTA
+   ======================================================== */
+
+.creative-callout-section {
+  position: relative;
+  background-color: var(--dark-bg);
+  padding: clamp(5.5rem, 11vh, 9rem) 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(215, 213, 206, 0.12);
+  border-bottom: 1px solid rgba(215, 213, 206, 0.12);
+}
+
+/* Massive Watermark Typography (FlipaClip Ready? Style) */
+.callout-giant-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-sans);
+  font-size: clamp(6.5rem, 22vw, 18rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.025);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1;
+  z-index: 1;
+}
+
+/* Pulsing Concentric Rings */
+.callout-concentric-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ring-pulse {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  border: 1.5px solid rgba(199, 243, 107, 0.22);
+}
+
+.ring-1 {
+  width: 240px;
+  height: 240px;
+  animation: ringPulse 3.5s infinite ease-in-out;
+}
+
+.ring-2 {
+  width: 380px;
+  height: 380px;
+  animation: ringPulse 3.5s infinite 1.2s ease-in-out;
+}
+
+.ring-3 {
+  width: 520px;
+  height: 520px;
+  animation: ringPulse 3.5s infinite 2.4s ease-in-out;
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(0.85); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.callout-content-wrap {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+}
+
+.callout-card {
+  max-width: 760px;
+  text-align: center;
+  background: rgba(21, 31, 23, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(199, 243, 107, 0.28);
+  border-radius: 28px;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.75rem, 4vw, 3.5rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45),
+              0 0 35px rgba(199, 243, 107, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.callout-tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(199, 243, 107, 0.14);
+  border: 1px solid rgba(199, 243, 107, 0.35);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-chartreuse);
+  margin-bottom: 1.5rem;
+}
+
+.callout-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--dark-text);
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+}
+
+.callout-highlight {
+  font-family: 'Playfair Display', var(--font-display);
+  font-style: italic;
+  color: var(--accent-chartreuse);
+}
+
+.callout-lead-p {
+  font-family: var(--font-sans);
+  font-size: clamp(14.5px, 1.8vw, 16.5px);
+  line-height: 1.65;
+  color: var(--dark-text-muted);
+  max-width: 560px;
+  margin-bottom: 2.25rem;
+}
+
+.callout-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-callout-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 2.25rem;
+  border-radius: 9999px;
+  background: var(--accent-chartreuse);
+  color: #171717;
+  border: 1.5px solid var(--accent-chartreuse);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(199, 243, 107, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-callout-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #171717;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(255, 255, 255, 0.3);
+}

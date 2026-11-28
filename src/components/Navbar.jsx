@@ -68,33 +68,47 @@ const Navbar = ({ onOpenDiscovery }) => {
     <>
       <header className={`editorial-nav ${scrolled ? 'editorial-nav--scrolled' : ''}`}>
         <div className="editorial-nav__inner">
-          {/* Top-left: Personal brand */}
-          <a
-            href="#hero"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('#hero');
-            }}
-            className="editorial-nav__brand"
-          >
-            <span className="editorial-nav__brand-text">{personalInfo.brandName}</span>
-          </a>
-
-          {/* Top-right: Actions & Menu Trigger */}
-          <div className="editorial-nav__actions">
+          {/* Top-left: FlipaClip style minimalist = hamburger + Personal brand */}
+          <div className="editorial-nav__brand-group">
             <button
               type="button"
-              className={`editorial-nav__menu-trigger ${menuOpen ? 'is-active' : ''}`}
+              className={`editorial-nav__hamburger-btn ${menuOpen ? 'is-active' : ''}`}
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={menuOpen}
             >
-              <span className="menu-trigger-label">Menu</span>
               <div className="menu-trigger-icon" aria-hidden="true">
                 <span className="menu-line top-line" />
                 <span className="menu-line bottom-line" />
               </div>
             </button>
+
+            <a
+              href="#hero"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('#hero');
+              }}
+              className="editorial-nav__brand"
+            >
+              <span className="editorial-nav__brand-text">{personalInfo.brandName}</span>
+              <span className="editorial-nav__asterisk">✳</span>
+            </a>
+          </div>
+
+          {/* Top-right: Minimalist Action Pill (FlipaClip style) */}
+          <div className="editorial-nav__actions">
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('#contact');
+              }}
+              className="editorial-nav__action-pill"
+            >
+              <span>LET'S TALK</span>
+              <ArrowUpRight size={13} className="pill-arrow" />
+            </a>
           </div>
         </div>
       </header>
